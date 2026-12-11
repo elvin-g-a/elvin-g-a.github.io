@@ -1,0 +1,17 @@
+I. UNIVERSAL (TODAS LAS VERSIONES)
+
+	A. En los paneles minimizados, expande el ancho del header para que cubra el espacio vacío en el CRT, manteniendo las posiciones del contenido (texto y botones). Entonces, cambia los headers de los paneles expandidos (fondo y contenido) para que sean uniformes con los minimizados.
+
+II. COMPUTADORA
+
+	A. Remueve el enlace de email que abre el programa. Solo manten el botón de copiar la dirreción.
+
+III. MOVÍL, AMBAS ORIENTACIONES
+
+	A. El header del panel Galería debe ser uniforme a la de los otros paneles. El fondo, el texto y los botones deben ser del mismo tamaño y en las mismas posiciones.
+
+	B. Añade un scroll horizontal a los botones de filtro en la Galería.
+
+IV. MOVÍL, ORIENTACIÓN HORIZONTAL
+
+	A. El layout del panel de Galería debe ser igual a la de las versiones de computadora y tableta horizontal.

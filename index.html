@@ -73,17 +73,29 @@
               </div>
             </div>
 
-            <button
-              id="drawer-close-btn"
-              type="button"
-              class="icon-btn"
-              aria-label="Cerrar panel del planeta"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
+            <div class="drawer-header-actions">
+              <button
+                id="drawer-toggle-size-btn"
+                type="button"
+                class="icon-btn drawer-toggle-btn is-minimized"
+                aria-label="Expandir panel de información"
+                title="Más información"
+                hidden
+              ></button>
+
+              <button
+                id="drawer-close-btn"
+                type="button"
+                class="icon-btn drawer-back-btn"
+                aria-label="Regresar a la vista general"
+                title="Regresar"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
           </header>
 
           <!-- Pestañas rápidas para alternar entre los 5 planetas -->
@@ -92,6 +104,17 @@
           <!-- Contenido dinámico de cada planeta -->
           <div id="drawer-body" class="drawer-body"></div>
         </aside>
+
+        <!-- Bloque de texto translúcido en la esquina inferior izquierda del CRT -->
+        <div
+          id="crt-lore-block"
+          class="crt-lore-block"
+          aria-live="polite"
+          hidden
+        >
+          <h3 id="crt-lore-title" class="crt-lore-title"></h3>
+          <p id="crt-lore-desc" class="crt-lore-desc"></p>
+        </div>
       </div>
 
       <!-- Capa 2 (z-30): Overlay pixel-art animado WebP, personaje y paredes extendidas -->
@@ -115,7 +138,7 @@
 
       <div id="home-hint" class="home-hint">
         <button id="home-hint-btn" type="button" class="home-hint-btn">
-          Explora un planeta · teclas 1–5
+          ¡Bienvenidos! Elige un planeta para comenzar.
         </button>
       </div>
 

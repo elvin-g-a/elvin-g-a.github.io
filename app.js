@@ -55,7 +55,6 @@ const ASSETS = {
   },
   introGif: './assets/intro/bienvenidos.gif',
   gamesCover: './assets/juegos/mazescape_icon.png',
-  bioGif: './assets/biografia/heading.webp',
   bioPhoto: './assets/biografia/foto.jpg',
   mainTrack: './assets/music/maintrack.mp3'
 };
@@ -70,6 +69,9 @@ const PLANETS = [
     id: 'planeta-introduccion',
     section: 'Introduccion',
     name: 'Introducción',
+    loreTitle: 'Planeta Introducción',
+    loreDescription:
+      'Colocado en el mismo centro, esta planeta sirve como ambassador del Sistema Andradema entero. Visitantes llegan a este planeta primero para conocer de que se trata el sistema.',
     color: '#D8C39D',
     radius: 0.75,
     orbitRadius: 0,
@@ -83,6 +85,9 @@ const PLANETS = [
     id: 'planeta-juegos',
     section: 'Juegos',
     name: 'Juegos',
+    loreTitle: 'Planeta Juegos',
+    loreDescription:
+      'Este planeta es el centro de entretenimiento en todo el Sistema Andradema. Operando 24/7, aquí la diversión nunca se acaba.',
     color: '#4A90E2',
     radius: 0.67,
     orbitRadius: 2.22,
@@ -96,6 +101,9 @@ const PLANETS = [
     id: 'planeta-galeria',
     section: 'Galeria',
     name: 'Galería',
+    loreTitle: 'Planeta Galería',
+    loreDescription:
+      'Todo arte en el Sistema Andradema se coloca en exhibición en este planeta. Las mejores obras se transmiten a naves cerca de su órbita para disfrutar desde lejos.',
     color: '#A0A0A0',
     radius: 0.55,
     orbitRadius: 1.50,
@@ -109,6 +117,9 @@ const PLANETS = [
     id: 'planeta-biografia',
     section: 'Biografia',
     name: 'Biografía',
+    loreTitle: 'Planeta Biografía',
+    loreDescription:
+      'Un archivo inmenso de la historia del Sistema Andradema. Para naves cercanas, se transmite una breve descripción de quien hizo todo esto possible.',
     color: '#41729F',
     radius: 0.50,
     orbitRadius: 2.94,
@@ -122,6 +133,9 @@ const PLANETS = [
     id: 'planeta-contactos',
     section: 'Contactos',
     name: 'Contactos',
+    loreTitle: 'Planeta Contactos',
+    loreDescription:
+      'El planeta más congelado es hogar a la base de comunicaciones en el Sistema Andradema. También, aquí se sirven las mejores piraguas del universo.',
     color: '#E06D53',
     radius: 0.45,
     orbitRadius: 3.66,
@@ -130,6 +144,46 @@ const PLANETS = [
     hasRings: false,
     chapterNumber: 5,
     modelUrl: './assets/models/mars.glb'
+  }
+];
+
+/** Modelos 3D flotando en el espacio alrededor del sistema planetario (I.F) */
+const FLOATING_PROPS = [
+  {
+    id: 'prop-mantecado',
+    name: 'Mantecado',
+    loreDescription:
+      'Creado en Atlantic University, PR (2018-2022). Dulce referescante para dias calurosos, o dias frios si eres atrevido.',
+    color: '#F7D08A',
+    modelUrl: './assets/models/mantecado.glb',
+    soundIndex: 2
+  },
+  {
+    id: 'prop-hacha',
+    name: 'Hacha',
+    loreDescription:
+      'Creado en Atlantic University, PR (2018-2022). Esta cubierto en un óxido rojo... ¿Verdad?',
+    color: '#D96459',
+    modelUrl: './assets/models/hacha.glb',
+    soundIndex: 3
+  },
+  {
+    id: 'prop-barril',
+    name: 'Barril',
+    loreDescription:
+      'Creado en Atlantic University, PR (2018-2022). Un contenedor multi-uso y arma confiable para los gorilas.',
+    color: '#B07D4F',
+    modelUrl: './assets/models/barril.glb',
+    soundIndex: 4
+  },
+  {
+    id: 'prop-anvil',
+    name: 'Anvil',
+    loreDescription:
+      'Creado en Atlantic University, PR (2018-2022). Refinador ideal tanto para armas como comedia.',
+    color: '#8A9BB8',
+    modelUrl: './assets/models/anvil.glb',
+    soundIndex: 5
   }
 ];
 
@@ -147,7 +201,6 @@ const PORTFOLIO_CONTENT = {
     ctaUrl: 'https://ale-studio.itch.io/mazescape'
   },
   Biografia: {
-    gifAlt: 'Animación de Elvin G. Andrades',
     body: 'Elvin G. Andrades es un diseñador con talento excepcional en las artes digitales y una pasión tremenda para completar. Él especializa en el diseño de personajes, texturas y UV para modelos 3D, y diseños gráficos tales como logos e interfaces de usuario (UI). Recientemente, el artista fue ingresado en la compañía de Spatialgineers en el rango de Initiate después de haber completado los SGX Trials, su programa interno con el propósito de entrenar reclutas nuevos.',
     photoAlt: 'Fotografía de Elvin G. Andrades'
   },
@@ -183,65 +236,72 @@ const GALLERY_CATEGORIES = [
 const GALLERY_ARTWORKS = [
   {
     id: 'concept-art-laberinto',
-    title: 'Concepto Laberinto',
+    title: 'Concepto de Laberinto',
     src: './assets/gallery/concept_art_concepto_laberinto.png',
     thumb: './assets/gallery/thumbs/concept_art_concepto_laberinto.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'concept-art-cerberus-turnaround',
-    title: 'Cerberus Turnaround',
+    title: 'Concepto Cerberus Turnaround',
     src: './assets/gallery/concept_art_cerberus_turnaround.png',
     thumb: './assets/gallery/thumbs/concept_art_cerberus_turnaround.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'concept-art-maze-protag-turnaround',
-    title: 'Maze Protag Turnaround',
+    title: 'Concepto Progatonista Turnaround',
     src: './assets/gallery/concept_art_maze_protag_turnaround.png',
     thumb: './assets/gallery/thumbs/concept_art_maze_protag_turnaround.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'concept-art-mace-turnaround',
-    title: 'Mace Turnaround',
+    title: 'Concepto Maza Turnaround',
     src: './assets/gallery/concept_art_mace_turnaround.png',
     thumb: './assets/gallery/thumbs/concept_art_mace_turnaround.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'concept-art-sword-turnaround',
-    title: 'Sword Turnaround',
+    title: 'Concepto Espada Turnaround',
     src: './assets/gallery/concept_art_sword_turnaround.png',
     thumb: './assets/gallery/thumbs/concept_art_sword_turnaround.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'concept-art-machete-turnaround',
-    title: 'Machete Turnaround',
+    title: 'Concepto Machete Turnaround',
     src: './assets/gallery/concept_art_machete_turnaround.png',
     thumb: './assets/gallery/thumbs/concept_art_machete_turnaround.webp',
     category: 'arte-mazescape'
   },
   {
     id: 'hud-elements-elvin-character-design',
-    title: 'Elvin Andrades Character Design',
+    title: 'Diseño de Personaje - Clara',
     src: './assets/gallery/hud_elements_Elvin_Andrades_Character_Design.webp',
     thumb: './assets/gallery/thumbs/hud_elements_Elvin_Andrades_Character_Design.webp',
     category: 'otros-proyectos'
   },
   {
     id: 'hud-elements-portfolio-ashley',
-    title: 'Portfolio - Ashley',
+    title: 'Diseño de Personaje - Ashley',
     src: './assets/gallery/hud_elements_Portfolio_-_Ashley.webp',
     thumb: './assets/gallery/thumbs/hud_elements_Portfolio_-_Ashley.webp',
     category: 'otros-proyectos'
   },
   {
     id: 'hud-elements-sir-cronus-concept',
-    title: 'Sir Cronus Concept',
+    title: 'Diseño de Personaje - Sir Cronus',
     src: './assets/gallery/hud_elements_Sir_Cronus_Concept.webp',
     thumb: './assets/gallery/thumbs/hud_elements_Sir_Cronus_Concept.webp',
+    category: 'otros-proyectos'
+  },
+  {
+    id: 'concept-art-cyborg-octopus',
+    title: 'Diseño de Personaje - Cyborg Octopus',
+    src: './assets/gallery/concept_art_cyborg_octopus.png',
+    thumb: './assets/gallery/concept_art_cyborg_octopus.png',
     category: 'otros-proyectos'
   }
 ];
@@ -305,6 +365,9 @@ const mqMobileOnly = window.matchMedia(MEDIA_QUERIES.mobileOnly);
 const mqTabletLandscape = window.matchMedia(MEDIA_QUERIES.tabletLandscape);
 const mqDesktopOrTabletLandscape = window.matchMedia(MEDIA_QUERIES.desktopOrTabletLandscape);
 const mqMobileOrTabletDevice = window.matchMedia(MEDIA_QUERIES.mobileOrTabletDevice);
+const mqDesktopComputer = window.matchMedia(
+  '(min-width: 1024px) and (min-height: 501px) and (hover: hover) and (pointer: fine)'
+);
 
 const PANEL_SLUGS = {
   Introduccion: 'introduccion',
@@ -336,6 +399,10 @@ function getViewportMode(viewport = state.viewport, vh = window.innerHeight) {
     return 'tablet-landscape';
   }
   return 'desktop-landscape';
+}
+
+function isDesktopComputerMode() {
+  return getViewportMode() === 'desktop-landscape' || mqDesktopComputer.matches;
 }
 
 function computeCrtGlassBounds(vw, vh, viewport = state.viewport) {
@@ -546,8 +613,13 @@ const bgMusic = new BackgroundMusic(ASSETS.mainTrack, 1.0);
 
 const state = {
   selectedPlanet: null,
-  hoveredPlanetId: null,
+  selectedProp: null,
+  isPanelMinimized: true,
+  hoveredTargetId: null,
+  hoveredTargetType: null,
   activeGalleryFilter: GALLERY_FILTER_ALL,
+  galleryCarouselIndex: 0,
+  galleryFilterScrollLeft: 0,
   activeArtwork: null,
   viewport: getViewportFlags(),
   overlayModeKey: '',
@@ -575,9 +647,13 @@ const dom = {
   drawer: document.getElementById('planet-drawer'),
   drawerTitle: document.getElementById('drawer-title'),
   drawerSubtitle: document.getElementById('drawer-subtitle'),
+  drawerToggleSizeBtn: document.getElementById('drawer-toggle-size-btn'),
   drawerCloseBtn: document.getElementById('drawer-close-btn'),
   planetTabs: document.getElementById('planet-tabs'),
   drawerBody: document.getElementById('drawer-body'),
+  crtLoreBlock: document.getElementById('crt-lore-block'),
+  crtLoreTitle: document.getElementById('crt-lore-title'),
+  crtLoreDesc: document.getElementById('crt-lore-desc'),
   lightbox: document.getElementById('artwork-lightbox'),
   lightboxMeta: document.getElementById('lightbox-meta'),
   lightboxTitle: document.getElementById('lightbox-title'),
@@ -966,6 +1042,10 @@ function syncCrtGlassBounds() {
   rootStyle.setProperty('--crt-top', `${bounds.top.toFixed(2)}px`);
   rootStyle.setProperty('--crt-width', `${bounds.width.toFixed(2)}px`);
   rootStyle.setProperty('--crt-height', `${bounds.height.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-inset-left', `${Math.max(0, bounds.left).toFixed(2)}px`);
+  rootStyle.setProperty('--crt-inset-top', `${Math.max(0, bounds.top).toFixed(2)}px`);
+  rootStyle.setProperty('--crt-inset-right', `${Math.max(0, vw - bounds.right).toFixed(2)}px`);
+  rootStyle.setProperty('--crt-inset-bottom', `${Math.max(0, vh - bounds.bottom).toFixed(2)}px`);
   rootStyle.setProperty('--crt-char-clearance', `${bounds.charClearance}px`);
 
   document.documentElement.dataset.viewportMode = mode;
@@ -1044,6 +1124,23 @@ function createExpandIconSvg() {
   return svg;
 }
 
+function createChevronIconSvg(direction = 'left') {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2.2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', direction === 'right' ? 'm9 18 6-6-6-6' : 'm15 18-6-6 6-6');
+  svg.appendChild(path);
+  return svg;
+}
+
 function buildPlanetTabs() {
   dom.planetTabs.innerHTML = '';
   planetTabButtons.clear();
@@ -1054,7 +1151,7 @@ function buildPlanetTabs() {
     btn.className = 'planet-tab-btn';
     btn.textContent = planet.name;
     btn.dataset.planetId = planet.id;
-    btn.addEventListener('click', () => selectPlanet(planet));
+    btn.addEventListener('click', () => selectPlanet(planet, { minimized: false }));
     planetTabButtons.set(planet.id, btn);
     dom.planetTabs.appendChild(btn);
   });
@@ -1082,7 +1179,9 @@ function buildQuickPlanetNav() {
     btn.type = 'button';
     btn.className = 'quick-planet-btn';
     btn.textContent = `${planet.chapterNumber}. ${planet.name}`;
-    btn.addEventListener('click', () => selectPlanet(planet, { focusDrawer: true }));
+    btn.addEventListener('click', () =>
+      selectPlanet(planet, { focusDrawer: true, minimized: true })
+    );
     dom.quickPlanetNav.appendChild(btn);
   });
 }
@@ -1109,11 +1208,10 @@ function handleToggleMute() {
 
 function syncHomeHint() {
   if (!dom.homeHint || !dom.homeHintBtn) return;
-  const shouldHide = state.selectedPlanet !== null || state.webglUnavailable;
+  const shouldHide =
+    state.selectedPlanet !== null || state.selectedProp !== null || state.webglUnavailable;
   dom.homeHint.hidden = shouldHide;
-  dom.homeHintBtn.textContent = state.viewport.isMobileOrTabletDevice
-    ? 'Toca un planeta para explorar'
-    : 'Explora un planeta · teclas 1–5';
+  dom.homeHintBtn.textContent = '¡Bienvenidos! Elige un planeta para comenzar.';
 }
 
 function syncPlanetTabsLayout() {
@@ -1173,6 +1271,18 @@ function attachImageFallback(img, fallbackText, hideOnFail = false) {
     fallback.textContent = fallbackText;
     img.replaceWith(fallback);
   });
+}
+
+function isMobilePortraitMode(mode = state.viewportMode || getViewportMode()) {
+  return mode === 'mobile-portrait';
+}
+
+function isGalleryCarouselMode() {
+  return true;
+}
+
+function isMobileViewportMode(mode = state.viewportMode || getViewportMode()) {
+  return mode === 'mobile-portrait' || mode === 'mobile-landscape';
 }
 
 function renderIntroduccionContent(container) {
@@ -1271,6 +1381,7 @@ function renderJuegosContent(container) {
   img.referrerPolicy = 'no-referrer';
   img.className = 'games-cover-img';
   attachImageFallback(img, copy.coverAlt, true);
+
   coverWrap.appendChild(img);
 
   const p = document.createElement('p');
@@ -1292,32 +1403,10 @@ function renderJuegosContent(container) {
   container.appendChild(wrapper);
 }
 
-function isMobileViewportMode(mode = state.viewportMode || getViewportMode()) {
-  return mode === 'mobile-portrait' || mode === 'mobile-landscape';
-}
-
 function renderBiografiaContent(container) {
   const copy = PORTFOLIO_CONTENT.Biografia;
   const wrapper = document.createElement('div');
   wrapper.className = 'chapter-content chapter-stack';
-
-  if (!isMobileViewportMode()) {
-    const gifWrap = document.createElement('div');
-    gifWrap.className = 'media-center';
-
-    const gifImg = document.createElement('img');
-    gifImg.src = ASSETS.bioGif;
-    gifImg.alt = copy.gifAlt;
-    gifImg.width = 240;
-    gifImg.height = 480;
-    gifImg.referrerPolicy = 'no-referrer';
-    gifImg.className = state.viewport.isDesktopOrTabletLandscape
-      ? 'mii-gif--landscape'
-      : 'mii-gif--portrait';
-    attachImageFallback(gifImg, copy.gifAlt, true);
-    gifWrap.appendChild(gifImg);
-    wrapper.append(gifWrap);
-  }
 
   const p = document.createElement('p');
   p.className = 'chapter-copy';
@@ -1334,6 +1423,7 @@ function renderBiografiaContent(container) {
   photoImg.referrerPolicy = 'no-referrer';
   photoImg.className = 'bio-photo-img';
   attachImageFallback(photoImg, copy.photoAlt, true);
+
   photoWrap.appendChild(photoImg);
 
   wrapper.append(p, photoWrap);
@@ -1368,19 +1458,11 @@ function renderContactosContent(container) {
   const gmailRow = document.createElement('div');
   gmailRow.className = 'contact-email-row';
 
-  const gmailLink = document.createElement('a');
-  gmailLink.href = `mailto:${copy.email}`;
-  gmailLink.className = 'contact-email';
-  gmailLink.textContent = copy.email;
-  gmailLink.addEventListener('click', () => {
-    audioFX.playClick();
-    handRController.play('a');
-  });
-
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
   copyBtn.className = 'copy-email-btn';
   copyBtn.textContent = 'Copiar correo';
+  copyBtn.setAttribute('aria-label', `Copiar correo ${copy.email}`);
 
   const copyFeedback = document.createElement('div');
   copyFeedback.className = 'copy-feedback';
@@ -1425,7 +1507,22 @@ function renderContactosContent(container) {
     }, 2600);
   });
 
-  gmailRow.append(gmailLink, copyBtn);
+  if (!isDesktopComputerMode()) {
+    const gmailLink = document.createElement('a');
+    gmailLink.href = `mailto:${copy.email}`;
+    gmailLink.className = 'contact-email';
+    gmailLink.textContent = copy.email;
+    gmailLink.addEventListener('click', () => {
+      audioFX.playClick();
+      handRController.play('a');
+    });
+    gmailRow.append(gmailLink, copyBtn);
+  } else {
+  const emailText = document.createElement('span');
+  emailText.className = 'contact-email-text';
+  emailText.textContent = copy.email;
+  gmailRow.append(emailText, copyBtn);
+}
   gmailItem.append(gmailLabel, gmailRow, copyFeedback);
 
   // Instagram con enlace directo
@@ -1486,6 +1583,9 @@ function renderGaleriaContent(container) {
     ...GALLERY_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label }))
   ];
 
+  let suppressFilterClick = false;
+  let filterDragState = null;
+
   filterTabs.forEach((tab) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -1497,8 +1597,14 @@ function renderGaleriaContent(container) {
     btn.setAttribute('aria-pressed', String(isActive));
     btn.textContent = tab.label;
     btn.addEventListener('click', () => {
+      if (suppressFilterClick) {
+        suppressFilterClick = false;
+        return;
+      }
       if (state.activeGalleryFilter === tab.id) return;
+      state.galleryFilterScrollLeft = filterBar.scrollLeft;
       state.activeGalleryFilter = tab.id;
+      state.galleryCarouselIndex = 0;
       audioFX.playClick();
       handRController.play('a');
       renderDrawerBody();
@@ -1506,13 +1612,258 @@ function renderGaleriaContent(container) {
     filterBar.appendChild(btn);
   });
 
-  // Secciones categorizadas
-  const sectionsContainer = document.createElement('div');
-  sectionsContainer.className = 'gallery-sections';
+  filterBar.addEventListener('scroll', () => {
+    state.galleryFilterScrollLeft = filterBar.scrollLeft;
+  });
+
+  filterBar.addEventListener(
+    'wheel',
+    (event) => {
+      if (filterBar.scrollWidth <= filterBar.clientWidth) return;
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault();
+        filterBar.scrollLeft += event.deltaY;
+      }
+    },
+    { passive: false }
+  );
+
+  filterBar.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (filterBar.scrollWidth <= filterBar.clientWidth) return;
+    filterDragState = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: filterBar.scrollLeft,
+      moved: false
+    };
+  });
+
+  filterBar.addEventListener('pointermove', (event) => {
+    if (!filterDragState || event.pointerId !== filterDragState.pointerId) return;
+    const dx = event.clientX - filterDragState.startX;
+    if (!filterDragState.moved && Math.abs(dx) > 6) {
+      filterDragState.moved = true;
+      suppressFilterClick = true;
+    }
+    if (filterDragState.moved) {
+      filterBar.scrollLeft = filterDragState.startScrollLeft - dx;
+    }
+  });
+
+  const endFilterDrag = (event) => {
+    if (!filterDragState || event.pointerId !== filterDragState.pointerId) return;
+    const wasMoved = filterDragState.moved;
+    filterDragState = null;
+    if (wasMoved) {
+      window.setTimeout(() => {
+        suppressFilterClick = false;
+      }, 0);
+    }
+  };
+  filterBar.addEventListener('pointerup', endFilterDrag);
+  filterBar.addEventListener('pointercancel', endFilterDrag);
+
+  requestAnimationFrame(() => {
+    if (!filterBar.isConnected) return;
+    if (state.galleryFilterScrollLeft > 0) {
+      filterBar.scrollLeft = state.galleryFilterScrollLeft;
+    }
+    const activeBtn = filterBar.querySelector('.gallery-filter-btn.is-active');
+    if (activeBtn && filterBar.scrollWidth > filterBar.clientWidth) {
+      activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      state.galleryFilterScrollLeft = filterBar.scrollLeft;
+    }
+  });
 
   const visibleCategories = GALLERY_CATEGORIES.filter(
     (cat) => state.activeGalleryFilter === GALLERY_FILTER_ALL || cat.id === state.activeGalleryFilter
   );
+
+  // En vertical (móvil y tableta): carrusel sin scroll (1 obra visible a la vez + swipe + Anterior/Siguiente)
+  if (isGalleryCarouselMode()) {
+    wrapper.classList.add('gallery-wrapper--carousel');
+
+    const carouselItems = [];
+    visibleCategories.forEach((category) => {
+      GALLERY_ARTWORKS.filter((art) => art.category === category.id).forEach((artwork) => {
+        carouselItems.push({ artwork, categoryLabel: category.label });
+      });
+    });
+
+    if (carouselItems.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'gallery-empty';
+      empty.textContent = 'No hay obras en esta categoría todavía.';
+      wrapper.append(introCard, filterBar, empty);
+      container.appendChild(wrapper);
+      return;
+    }
+
+    if (state.galleryCarouselIndex >= carouselItems.length || state.galleryCarouselIndex < 0) {
+      state.galleryCarouselIndex = 0;
+    }
+
+    const carousel = document.createElement('section');
+    carousel.className = 'gallery-carousel';
+    carousel.setAttribute('aria-roledescription', 'carrusel');
+    carousel.setAttribute('aria-label', 'Carrusel de obras de la galería');
+
+    const metaBar = document.createElement('div');
+    metaBar.className = 'gallery-carousel-meta';
+
+    const categoryEl = document.createElement('span');
+    categoryEl.className = 'gallery-carousel-category';
+
+    const counterEl = document.createElement('span');
+    counterEl.className = 'gallery-carousel-counter';
+    counterEl.setAttribute('aria-live', 'polite');
+
+    metaBar.append(categoryEl, counterEl);
+
+    const stage = document.createElement('div');
+    stage.className = 'gallery-carousel-stage';
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'artwork-card artwork-card--carousel';
+
+    const thumbBox = document.createElement('div');
+    thumbBox.className = 'artwork-thumb-box';
+
+    const thumbInner = document.createElement('div');
+    thumbInner.className = 'artwork-thumb-box-inner';
+
+    const expandBadge = document.createElement('span');
+    expandBadge.className = 'artwork-expand-icon';
+    expandBadge.appendChild(createExpandIconSvg());
+
+    thumbBox.append(thumbInner, expandBadge);
+
+    const footer = document.createElement('div');
+    footer.className = 'artwork-card-footer';
+
+    const artTitle = document.createElement('div');
+    artTitle.className = 'artwork-card-title';
+    footer.appendChild(artTitle);
+
+    card.append(thumbBox, footer);
+    stage.appendChild(card);
+
+    const controls = document.createElement('div');
+    controls.className = 'gallery-carousel-controls';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'gallery-carousel-btn gallery-carousel-btn--prev';
+    prevBtn.setAttribute('aria-label', 'Obra anterior');
+    prevBtn.title = 'Obra anterior';
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'gallery-carousel-btn gallery-carousel-btn--next';
+    nextBtn.setAttribute('aria-label', 'Siguiente obra');
+    nextBtn.title = 'Siguiente obra';
+
+    const multipleSlides = carouselItems.length > 1;
+    prevBtn.disabled = !multipleSlides;
+    nextBtn.disabled = !multipleSlides;
+
+    controls.append(prevBtn, nextBtn);
+    carousel.append(metaBar, stage, controls);
+
+    let activeSlideArtwork = null;
+    let suppressNextCardClick = false;
+    let swipeStart = null;
+
+    const renderSlide = () => {
+      const current = carouselItems[state.galleryCarouselIndex];
+      activeSlideArtwork = current.artwork;
+
+      categoryEl.textContent = current.categoryLabel;
+      counterEl.textContent = `${state.galleryCarouselIndex + 1} / ${carouselItems.length}`;
+      artTitle.textContent = current.artwork.title;
+      card.setAttribute(
+        'aria-label',
+        `Ampliar ${current.artwork.title} (${state.galleryCarouselIndex + 1} de ${carouselItems.length})`
+      );
+
+      thumbInner.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = current.artwork.thumb || current.artwork.src;
+      img.alt = current.artwork.title;
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.className = 'artwork-thumb-img';
+      let triedFullFallback = !current.artwork.thumb || current.artwork.thumb === current.artwork.src;
+      img.addEventListener('error', () => {
+        if (!triedFullFallback) {
+          triedFullFallback = true;
+          img.src = current.artwork.src;
+          return;
+        }
+        const fallback = document.createElement('div');
+        fallback.className = 'media-fallback';
+        fallback.textContent = current.artwork.title;
+        img.replaceWith(fallback);
+      });
+      thumbInner.appendChild(img);
+    };
+
+    const stepCarousel = (delta) => {
+      if (carouselItems.length <= 1) return;
+      state.galleryCarouselIndex =
+        (state.galleryCarouselIndex + delta + carouselItems.length) % carouselItems.length;
+      audioFX.playClick();
+      handRController.play('a');
+      renderSlide();
+    };
+
+    prevBtn.addEventListener('click', () => stepCarousel(-1));
+    nextBtn.addEventListener('click', () => stepCarousel(1));
+
+    card.addEventListener('click', () => {
+      if (suppressNextCardClick) {
+        suppressNextCardClick = false;
+        return;
+      }
+      if (activeSlideArtwork) {
+        openLightbox(activeSlideArtwork, card);
+      }
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (carouselItems.length <= 1) return;
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+
+    stage.addEventListener('pointerup', (event) => {
+      if (!swipeStart || event.pointerId !== swipeStart.id) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        suppressNextCardClick = true;
+        setTimeout(() => {
+          suppressNextCardClick = false;
+        }, 0);
+        stepCarousel(dx < 0 ? 1 : -1);
+      }
+    });
+
+    stage.addEventListener('pointercancel', () => {
+      swipeStart = null;
+    });
+
+    renderSlide();
+    wrapper.append(introCard, filterBar, carousel);
+    container.appendChild(wrapper);
+    return;
+  }
+
+  // Escritorio, tableta y móvil horizontal: rejilla por secciones con scroll vertical
+  const sectionsContainer = document.createElement('div');
+  sectionsContainer.className = 'gallery-sections';
 
   visibleCategories.forEach((category) => {
     const items = GALLERY_ARTWORKS.filter((art) => art.category === category.id);
@@ -1610,6 +1961,29 @@ function renderGaleriaContent(container) {
   container.appendChild(wrapper);
 }
 
+const ADAPTIVE_TAB_SELECTOR =
+  '.quick-planet-btn, .home-hint-btn, .scene-retry-btn, .planet-tab-btn, .copy-email-btn, .primary-cta, .gallery-filter-btn, .gallery-intro-card';
+let adaptiveButtonRaf = 0;
+
+function syncAdaptiveButtonTextures() {
+  document.querySelectorAll(ADAPTIVE_TAB_SELECTOR).forEach((el) => {
+    const width = el.getBoundingClientRect().width;
+    if (!width) return;
+    const isExLong = width > 512;
+    const isLong = !isExLong && width > 256;
+    el.classList.toggle('is-tab-exlong', isExLong);
+    el.classList.toggle('is-tab-long', isLong);
+  });
+}
+
+function scheduleAdaptiveButtonTextures() {
+  if (adaptiveButtonRaf) return;
+  adaptiveButtonRaf = requestAnimationFrame(() => {
+    adaptiveButtonRaf = 0;
+    syncAdaptiveButtonTextures();
+  });
+}
+
 function renderDrawerBody() {
   const planet = state.selectedPlanet;
   if (!planet) return;
@@ -1617,10 +1991,12 @@ function renderDrawerBody() {
   const isContactos = planet.section === 'Contactos';
   const isIntroLandscape =
     planet.section === 'Introduccion' && state.viewport.isDesktopOrTabletLandscape;
+  const isNoScrollBody = planet.section === 'Galeria' && isGalleryCarouselMode();
 
   dom.drawerBody.className = 'drawer-body';
   if (isContactos) dom.drawerBody.classList.add('drawer-body--contactos');
   if (isIntroLandscape) dom.drawerBody.classList.add('drawer-body--intro-landscape');
+  if (isNoScrollBody) dom.drawerBody.classList.add('drawer-body--mobile-noscroll');
 
   dom.drawerBody.innerHTML = '';
 
@@ -1641,28 +2017,78 @@ function renderDrawerBody() {
       renderContactosContent(dom.drawerBody);
       break;
   }
+
+  scheduleAdaptiveButtonTextures();
 }
+
+let activeSpaceScene = null;
 
 function syncDrawerShell() {
   const planet = state.selectedPlanet;
+  const prop = state.selectedProp;
   syncCrtGlassBounds();
 
-  if (!planet) {
+  if (!planet && !prop) {
     if (dom.panelStage) {
       dom.panelStage.hidden = true;
+      dom.panelStage.classList.remove('is-minimized');
       delete dom.panelStage.dataset.panel;
     }
     dom.drawer.hidden = true;
+    dom.drawer.classList.remove('is-minimized', 'is-prop-only');
     delete dom.drawer.dataset.panel;
+    if (dom.drawerToggleSizeBtn) {
+      dom.drawerToggleSizeBtn.hidden = true;
+    }
+    if (dom.crtLoreBlock) {
+      dom.crtLoreBlock.hidden = true;
+    }
+    syncHomeHint();
+    renderOverlay();
+    return;
+  }
+
+  if (prop) {
+    if (dom.panelStage) {
+      dom.panelStage.hidden = false;
+      dom.panelStage.classList.add('is-minimized');
+      dom.panelStage.dataset.panel = 'prop';
+    }
+    dom.drawer.hidden = false;
+    dom.drawer.dataset.panel = 'prop';
+    for (const slug of Object.values(PANEL_SLUGS)) {
+      dom.drawer.classList.toggle(`planet-drawer--${slug}`, false);
+    }
+    dom.drawer.classList.add('is-minimized', 'is-prop-only');
+    dom.drawer.classList.toggle('planet-drawer--portrait', state.viewport.isVertical);
+    dom.drawer.classList.toggle(
+      'planet-drawer--mobile-portrait',
+      state.viewport.isVertical && state.viewport.isMobileOnly
+    );
+
+    if (dom.drawerToggleSizeBtn) {
+      dom.drawerToggleSizeBtn.hidden = true;
+    }
+    dom.drawerTitle.textContent = prop.name;
+    dom.drawerSubtitle.hidden = true;
+
+    if (dom.crtLoreBlock && dom.crtLoreTitle && dom.crtLoreDesc) {
+      dom.crtLoreTitle.textContent = prop.name;
+      dom.crtLoreDesc.textContent = prop.loreDescription;
+      dom.crtLoreBlock.hidden = false;
+    }
+
     syncHomeHint();
     renderOverlay();
     return;
   }
 
   const panelSlug = PANEL_SLUGS[planet.section] || String(planet.section).toLowerCase();
+  const minimized = Boolean(state.isPanelMinimized);
 
   if (dom.panelStage) {
     dom.panelStage.hidden = false;
+    dom.panelStage.classList.toggle('is-minimized', minimized);
     dom.panelStage.dataset.panel = panelSlug;
   }
   dom.drawer.hidden = false;
@@ -1671,6 +2097,8 @@ function syncDrawerShell() {
   for (const slug of Object.values(PANEL_SLUGS)) {
     dom.drawer.classList.toggle(`planet-drawer--${slug}`, panelSlug === slug);
   }
+  dom.drawer.classList.remove('is-prop-only');
+  dom.drawer.classList.toggle('is-minimized', minimized);
   dom.drawer.classList.toggle('planet-drawer--portrait', state.viewport.isVertical);
   dom.drawer.classList.toggle(
     'planet-drawer--mobile-portrait',
@@ -1682,18 +2110,41 @@ function syncDrawerShell() {
   dom.drawerSubtitle.textContent = hasSubtitle ? planet.subtitle : '';
   dom.drawerSubtitle.hidden = !hasSubtitle;
 
+  if (dom.drawerToggleSizeBtn) {
+    dom.drawerToggleSizeBtn.hidden = false;
+    dom.drawerToggleSizeBtn.classList.toggle('is-minimized', minimized);
+    dom.drawerToggleSizeBtn.classList.toggle('is-expanded', !minimized);
+    const label = minimized ? 'Expandir panel de información' : 'Minimizar panel y ver planeta';
+    dom.drawerToggleSizeBtn.setAttribute('aria-label', label);
+    dom.drawerToggleSizeBtn.title = minimized ? 'Más información' : 'Ver planeta';
+  }
+
+  if (dom.crtLoreBlock && dom.crtLoreTitle && dom.crtLoreDesc) {
+    if (minimized) {
+      dom.crtLoreTitle.textContent = planet.loreTitle || planet.name;
+      dom.crtLoreDesc.textContent = planet.loreDescription || '';
+      dom.crtLoreBlock.hidden = false;
+    } else {
+      dom.crtLoreBlock.hidden = true;
+    }
+  }
+
   syncHomeHint();
   syncPlanetTabsLayout();
   renderOverlay();
+  scheduleAdaptiveButtonTextures();
 }
 
-function selectPlanet(planet, { focusDrawer = false } = {}) {
-  const wasClosed = state.selectedPlanet === null;
+function selectPlanet(planet, { focusDrawer = false, minimized = true } = {}) {
+  const wasClosed = state.selectedPlanet === null && state.selectedProp === null;
   const changed = state.selectedPlanet?.id !== planet.id;
   if (wasClosed && document.activeElement instanceof HTMLElement) {
     state.lastFocusedBeforeDrawer = document.activeElement;
   }
+  state.selectedProp = null;
   state.selectedPlanet = planet;
+  state.isPanelMinimized = minimized;
+  activeSpaceScene?.resetPlanetOrbitOverride();
   audioFX.playPlanetResonance(planet.chapterNumber);
   handRController.play('a');
   syncDrawerShell();
@@ -1702,24 +2153,64 @@ function selectPlanet(planet, { focusDrawer = false } = {}) {
     dom.drawerBody.scrollTop = 0;
   }
   requestAnimationFrame(() => {
-    revealActivePlanetTab();
+    if (!state.isPanelMinimized) {
+      revealActivePlanetTab();
+    }
     if (focusDrawer && dom.drawerTitle) {
       dom.drawerTitle.focus({ preventScroll: true });
     }
   });
 }
 
-function clearPlanetSelection(playSound = false, { restoreFocus = false } = {}) {
+function togglePanelMinimized() {
   if (!state.selectedPlanet) return;
+  state.isPanelMinimized = !state.isPanelMinimized;
+  if (!state.isPanelMinimized) {
+    activeSpaceScene?.resetPlanetOrbitOverride();
+  }
+  audioFX.playClick();
+  handRController.play(state.isPanelMinimized ? 'b' : 'a');
+  syncDrawerShell();
+  if (!state.isPanelMinimized) {
+    requestAnimationFrame(() => {
+      revealActivePlanetTab();
+    });
+  }
+}
+
+function selectFloatingProp(prop) {
+  if (!prop) return;
+  const wasClosed = state.selectedPlanet === null && state.selectedProp === null;
+  if (wasClosed && document.activeElement instanceof HTMLElement) {
+    state.lastFocusedBeforeDrawer = document.activeElement;
+  }
   state.selectedPlanet = null;
-  if (playSound) audioFX.playClick();
-  handRController.play('b');
+  state.selectedProp = prop;
+  state.isPanelMinimized = true;
+  activeSpaceScene?.resetPlanetOrbitOverride();
+  audioFX.playPlanetResonance(prop.soundIndex || 2);
+  handRController.play('a');
+  syncDrawerShell();
+}
+
+function clearSelection(playSound = false, { restoreFocus = false } = {}) {
+  const hadSelection = state.selectedPlanet !== null || state.selectedProp !== null;
+  state.selectedPlanet = null;
+  state.selectedProp = null;
+  state.isPanelMinimized = true;
+  activeSpaceScene?.resetHomeCameraToDefault();
+  if (hadSelection) {
+    if (playSound) audioFX.playClick();
+    handRController.play('b');
+  }
   syncDrawerShell();
   if (restoreFocus && state.lastFocusedBeforeDrawer?.isConnected) {
     state.lastFocusedBeforeDrawer.focus({ preventScroll: true });
   }
   state.lastFocusedBeforeDrawer = null;
 }
+
+const clearPlanetSelection = clearSelection;
 
 function getVisibleGalleryArtworks() {
   if (state.activeGalleryFilter === GALLERY_FILTER_ALL) {
@@ -1874,10 +2365,14 @@ function initSpaceScene() {
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
 
-  // Vectores y parámetros para zoom/paralaje sincronizado del cielo de fondo (Zero-GC)
+  // Vectores y parámetros para zoom/paralaje sincronizado y órbita 360 (Zero-GC)
   const HOME_CAM_DIST = HOME_CAM_POS.distanceTo(HOME_LOOK_TARGET);
+  const MOBILE_PORTRAIT_HOME_ZOOM_FACTOR = 0.62;
+  const TABLET_PORTRAIT_HOME_ZOOM_FACTOR = 0.52;
   const SKY_ZOOM_PARALLAX = 0.45;
   const SKY_PAN_PARALLAX = 0.70;
+  const DEFAULT_HOME_CAM_POS = HOME_CAM_POS.clone();
+  const DEFAULT_HOME_LOOK_TARGET = HOME_LOOK_TARGET.clone();
   const currentCamPos = HOME_CAM_POS.clone();
   const currentLookTarget = HOME_LOOK_TARGET.clone();
   const _desiredCamPos = HOME_CAM_POS.clone();
@@ -1886,6 +2381,17 @@ function initSpaceScene() {
   const _camSpacePos = new THREE.Vector3();
   const _orbitPos = new THREE.Vector3();
   const _projectedPos = new THREE.Vector3();
+  const _orbitOrigin = new THREE.Vector3();
+  const _orbitOffset = new THREE.Vector3();
+  const _propFocusPos = new THREE.Vector3();
+  const _camWorldUp = new THREE.Vector3(0, 1, 0);
+  const _orbitRight = new THREE.Vector3();
+  const _orbitUp = new THREE.Vector3();
+  const _orbitBack = new THREE.Vector3();
+  const _defaultHomeSpherical = new THREE.Spherical();
+  let crtHomeScreenX = 0.5;
+  let crtHomeScreenY = 0.48;
+  let activeHomeDepth = HOME_CAM_DIST;
   let currentSkyOriginX = 50;
   let currentSkyOriginY = 50;
   let currentSkyPanX = 0;
@@ -1908,7 +2414,10 @@ function initSpaceScene() {
     dom.sceneStatusText.textContent = text;
     dom.sceneStatus.classList.toggle('is-error', isError);
     dom.sceneStatus.hidden = false;
-    if (dom.sceneRetryBtn) dom.sceneRetryBtn.hidden = !showRetry;
+    if (dom.sceneRetryBtn) {
+      dom.sceneRetryBtn.hidden = !showRetry;
+      if (showRetry) scheduleAdaptiveButtonTextures();
+    }
   };
 
   // Detección de WebGL por software (SwiftShader / llvmpipe / WARP)
@@ -2000,7 +2509,7 @@ function initSpaceScene() {
   rimLight.position.set(-5, 3, -4);
   scene.add(rimLight);
 
-  // Campo estelar espacial procedural (1400 partículas)
+  // Campo estelar espacial procedural (1400 partículas en 360° alrededor del sistema)
   const starCount = 1400;
   const starGeo = new THREE.BufferGeometry();
   const starPositions = new Float32Array(starCount * 3);
@@ -2011,13 +2520,13 @@ function initSpaceScene() {
 
   for (let i = 0; i < starCount; i++) {
     const i3 = i * 3;
-    const radius = 18 + Math.random() * 55;
+    const radius = 24 + Math.random() * 54;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
 
     starPositions[i3] = radius * Math.sin(phi) * Math.cos(theta);
     starPositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    starPositions[i3 + 2] = -radius * Math.abs(Math.cos(phi)) - 6;
+    starPositions[i3 + 2] = radius * Math.cos(phi);
 
     const pick = Math.random();
     const color = pick < 0.45 ? colCyan : pick < 0.85 ? colPurple : colWhite;
@@ -2036,7 +2545,9 @@ function initSpaceScene() {
     opacity: 0.85,
     fog: false
   });
-  scene.add(new THREE.Points(starGeo, starMat));
+  const starfieldGroup = new THREE.Group();
+  starfieldGroup.add(new THREE.Points(starGeo, starMat));
+  scene.add(starfieldGroup);
 
   // Sistema solar de 5 planetas (Introducción en el centro + 4 órbitas wireframe)
   const MAX_ORBIT_RADIUS = Math.max(...PLANETS.map((planet) => planet.orbitRadius), 1);
@@ -2176,11 +2687,134 @@ function initSpaceScene() {
     });
   }
 
+  // Modelos flotantes en el espacio alrededor del sistema (posiciones al azar visibles en CRT)
+  const propItems = [];
+  const propById = new Map();
+  const quadrantPool = [
+    [-1, 1],
+    [1, 1],
+    [-1, -1],
+    [1, -1]
+  ];
+  for (let i = quadrantPool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [quadrantPool[i], quadrantPool[j]] = [quadrantPool[j], quadrantPool[i]];
+  }
+
+  const startPropModelLoad = (item) => {
+    const { prop, rotAxis, placeholderMesh, placeholderGeo, placeholderMat } = item;
+    if (item.modelLoaded) return;
+
+    loadPlanetModel(prop.modelUrl)
+      .then((gltf) => {
+        if (item.modelLoaded) return;
+        item.modelLoaded = true;
+        rotAxis.remove(placeholderMesh);
+        placeholderGeo.dispose();
+        placeholderMat.dispose();
+
+        const modelScene = gltf.scene;
+        modelScene.updateMatrixWorld(true);
+
+        const box = new THREE.Box3().setFromObject(modelScene);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+        const normScale = (item.visualRadius * 2.0) / maxDim;
+
+        const normPivot = new THREE.Group();
+        modelScene.position.sub(center);
+        normPivot.scale.setScalar(normScale);
+        normPivot.add(modelScene);
+        rotAxis.add(normPivot);
+
+        modelScene.traverse((node) => {
+          if (node.isMesh) {
+            node.castShadow = !isSoftwareGl;
+            node.receiveShadow = !isSoftwareGl;
+          }
+        });
+      })
+      .catch((error) => {
+        console.warn(`No se pudo cargar el modelo 3D de ${prop.name}:`, error);
+      });
+  };
+
+  FLOATING_PROPS.forEach((prop, idx) => {
+    const group = new THREE.Group();
+    const visualRadius = 0.56;
+
+    const hitMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(visualRadius * 1.45, 14, 14),
+      new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      })
+    );
+    hitMesh.userData = { prop };
+    group.add(hitMesh);
+    hitTargets.push(hitMesh);
+
+    const rotAxis = new THREE.Group();
+    rotAxis.rotation.set(
+      (Math.random() - 0.5) * 0.5,
+      Math.random() * Math.PI * 2,
+      (Math.random() - 0.5) * 0.4
+    );
+    group.add(rotAxis);
+
+    const placeholderGeo = new THREE.OctahedronGeometry(visualRadius * 0.72, 1);
+    const placeholderMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(prop.color),
+      roughness: 0.45,
+      metalness: 0.2
+    });
+    const placeholderMesh = new THREE.Mesh(placeholderGeo, placeholderMat);
+    rotAxis.add(placeholderMesh);
+
+    scene.add(group);
+
+    const [qx, qy] = quadrantPool[idx % quadrantPool.length];
+    const seed = {
+      qx,
+      qy,
+      uFactor: 0.54 + Math.random() * 0.34,
+      vFactor: 0.44 + Math.random() * 0.40,
+      zOffset: -1.4 + Math.random() * 2.4,
+      bobPhase: Math.random() * Math.PI * 2,
+      bobSpeed: 0.65 + Math.random() * 0.45,
+      spinSpeed: (idx % 2 === 0 ? 1 : -1) * (0.28 + Math.random() * 0.18)
+    };
+
+    const item = {
+      group,
+      hitMesh,
+      rotAxis,
+      placeholderMesh,
+      placeholderGeo,
+      placeholderMat,
+      modelLoaded: false,
+      prop,
+      visualRadius,
+      seed,
+      basePosition: new THREE.Vector3(),
+      baseScale: 1.0
+    };
+    propItems.push(item);
+    propById.set(prop.id, item);
+
+    startPropModelLoad(item);
+  });
+
   PLANETS.forEach((planet) => {
     const group = new THREE.Group();
 
     // Esfera de colisión invisible para raycasting rápido y preciso
-    const hitRadius = planet.radius * (planet.hasRings ? 1.45 : 1.22);
+    const hitRadius = planet.radius * (planet.hasRings ? 1.45 : 1.38);
     const hitMesh = new THREE.Mesh(
       new THREE.SphereGeometry(hitRadius, 16, 16),
       new THREE.MeshBasicMaterial({
@@ -2269,16 +2903,59 @@ function initSpaceScene() {
     });
   };
 
+  const applyScreenCenteredOrbit = (
+    orbitOrigin,
+    camPosOut,
+    lookTargetOut,
+    spherical,
+    targetScreenX,
+    targetScreenY,
+    fovDeg,
+    aspect
+  ) => {
+    _orbitOffset.setFromSpherical(spherical);
+    const dist = Math.max(_orbitOffset.length(), 0.25);
+    _orbitBack.copy(_orbitOffset).divideScalar(dist);
+    _orbitRight.crossVectors(_camWorldUp, _orbitBack);
+    if (_orbitRight.lengthSq() < 1e-6) {
+      _orbitRight.set(1, 0, 0);
+    } else {
+      _orbitRight.normalize();
+    }
+    _orbitUp.crossVectors(_orbitBack, _orbitRight).normalize();
+
+    const halfH = dist * Math.tan(THREE.MathUtils.degToRad(fovDeg * 0.5));
+    const halfW = halfH * aspect;
+    const ndcX = targetScreenX * 2 - 1;
+    const ndcY = 1 - targetScreenY * 2;
+
+    lookTargetOut
+      .copy(orbitOrigin)
+      .addScaledVector(_orbitRight, -ndcX * halfW)
+      .addScaledVector(_orbitUp, -ndcY * halfH);
+    camPosOut.copy(lookTargetOut).add(_orbitOffset);
+  };
+
   const updateStaticPlanetLayout = () => {
     const { width: vw, height: vh } = getSafeDimensions();
     const safeAspect = Number.isFinite(camera.aspect) && camera.aspect > 0 ? camera.aspect : vw / vh;
+    const { isVertical, isMobileOnly, isTabletLandscape } = state.viewport;
+    const isTabletPortrait = isVertical && !isMobileOnly;
+
+    const targetFov = isVertical ? 52 : 42;
+    if (homeCamera.fov !== targetFov) {
+      homeCamera.fov = targetFov;
+    }
+    if (camera.fov !== targetFov) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
     homeCamera.aspect = safeAspect;
     homeCamera.updateProjectionMatrix();
     homeCamera.updateMatrixWorld(true);
 
     const halfHeight = PLANE_DEPTH * Math.tan(THREE.MathUtils.degToRad(homeCamera.fov * 0.5));
     const halfWidth = halfHeight * safeAspect;
-    const { isVertical, isTabletLandscape } = state.viewport;
 
     let glassLeftPx;
     let glassRightPx;
@@ -2295,20 +2972,19 @@ function initSpaceScene() {
       const rawGlassLeftPx = m.glassLeft * overlayScale;
       const rawGlassRightPx = m.glassRight * overlayScale;
       const rawGlassTopPx = m.glassTop * overlayScale;
-      const rawGlassBottomPx = m.glassBottomHit * overlayScale;
 
-      // Límites visibles para calcular el tamaño de las órbitas sin chocar con el personaje
-      glassLeftPx = Math.max(12, rawGlassLeftPx);
-      glassRightPx = Math.min(vw - 12, rawGlassRightPx);
+      // Límites visibles del cuadro translucente para centrar y escalar órbitas
+      glassLeftPx = Math.max(10, rawGlassLeftPx);
+      glassRightPx = Math.min(vw - 10, rawGlassRightPx);
       glassTopPx = rawGlassTopPx;
       glassBottomPx = m.glassBottomLayout * overlayScale;
 
-      // Centro real del cristal CRT vertical
-      centerPxX = (rawGlassLeftPx + rawGlassRightPx) * 0.5 + m.offsetX * overlayScale;
-      centerPxY = (rawGlassTopPx + rawGlassBottomPx) * 0.5 + m.offsetY * overlayScale;
+      centerPxX = (glassLeftPx + glassRightPx) * 0.5;
+      centerPxY = (glassTopPx + glassBottomPx) * 0.5;
 
-      tiltRad = 0.46;
-      rollRad = Math.PI * 0.5;
+      // Mayor inclinación en tableta vertical para aprovechar todo el alto del cuadro CRT
+      tiltRad = isTabletPortrait ? 1.18 : 1.08;
+      rollRad = 0;
     } else {
       const m = CRT_METRICS.horizontal;
       const overlayScale = vh / m.height;
@@ -2325,6 +3001,9 @@ function initSpaceScene() {
 
     const centerFracX = centerPxX / vw;
     const centerFracY = centerPxY / vh;
+    crtHomeScreenX = centerFracX;
+    crtHomeScreenY = centerFracY;
+
     const ndcX = centerFracX * 2 - 1;
     const ndcY = 1 - centerFracY * 2;
 
@@ -2339,30 +3018,46 @@ function initSpaceScene() {
     solarSystemGroup.rotateX(tiltRad);
     solarSystemGroup.updateMatrixWorld(true);
 
-    const usableHalfW = Math.max((((glassRightPx - glassLeftPx) * 0.5) / vw) * (halfWidth * 2), 0.5);
-    const usableHalfH = Math.max((((glassBottomPx - glassTopPx) * 0.5) / vh) * (halfHeight * 2), 0.5);
-    const planetPad = isVertical ? Math.max(0.24, Math.min(0.34, usableHalfW * 0.25)) : 0.46;
-    const availHalfW = Math.max(usableHalfW - planetPad, 0.32);
-    const availHalfH = Math.max(usableHalfH - planetPad, 0.32);
-
     const sinTilt = Math.sin(tiltRad);
     const cosRoll = Math.cos(rollRad);
     const sinRoll = Math.sin(rollRad);
     const unitHalfW = Math.hypot(cosRoll, sinTilt * sinRoll);
     const unitHalfH = Math.hypot(sinRoll, sinTilt * cosRoll);
 
+    // En vertical (tableta y móvil), acercamos la cámara estándar manteniendo el centro exacto del cuadro CRT
+    const homeZoomFactor = isTabletPortrait
+      ? TABLET_PORTRAIT_HOME_ZOOM_FACTOR
+      : isVertical
+        ? MOBILE_PORTRAIT_HOME_ZOOM_FACTOR
+        : 1.0;
+    const effectiveDepth = PLANE_DEPTH * homeZoomFactor;
+    const effHalfHeight = effectiveDepth * Math.tan(THREE.MathUtils.degToRad(homeCamera.fov * 0.5));
+    const effHalfWidth = effHalfHeight * safeAspect;
+
+    const effUsableHalfW = Math.max((((glassRightPx - glassLeftPx) * 0.5) / vw) * (effHalfWidth * 2), 0.45);
+    const effUsableHalfH = Math.max((((glassBottomPx - glassTopPx) * 0.5) / vh) * (effHalfHeight * 2), 0.45);
+    const effPlanetPad = isTabletPortrait
+      ? Math.max(0.08, effUsableHalfW * 0.10)
+      : isVertical
+        ? Math.max(0.10, Math.min(0.18, effUsableHalfW * 0.12))
+        : 0.46;
+    const availHalfW = Math.max(effUsableHalfW - effPlanetPad, 0.30);
+    const availHalfH = Math.max(effUsableHalfH - effPlanetPad, 0.30);
+
     orbitLayoutScale = THREE.MathUtils.clamp(
       Math.min(
         availHalfW / (MAX_ORBIT_RADIUS * unitHalfW),
         availHalfH / (MAX_ORBIT_RADIUS * unitHalfH)
       ),
-      0.18,
+      0.16,
       1.08
     );
 
-    const basePlanetScale = isVertical
-      ? THREE.MathUtils.clamp(orbitLayoutScale * 0.72, 0.26, 0.46)
-      : THREE.MathUtils.clamp(orbitLayoutScale * 0.72, 0.46, 0.70);
+    const basePlanetScale = isTabletPortrait
+      ? THREE.MathUtils.clamp(orbitLayoutScale * 1.16, 0.24, 0.46)
+      : isVertical
+        ? THREE.MathUtils.clamp(orbitLayoutScale * 0.96, 0.20, 0.40)
+        : THREE.MathUtils.clamp(orbitLayoutScale * 0.72, 0.46, 0.70);
 
     planetItems.forEach((item) => {
       if (item.orbitLine) {
@@ -2373,10 +3068,76 @@ function initSpaceScene() {
       item.group.scale.setScalar(basePlanetScale * activeFactor);
     });
 
+    // Sincroniza pose estándar Home con saturn.glb centrado en el cuadro translucente del CRT
+    activeHomeDepth = effectiveDepth;
+    _defaultHomeSpherical.setFromVector3(_orbitOffset.copy(_homeBack).multiplyScalar(effectiveDepth));
+    applyScreenCenteredOrbit(
+      solarSystemGroup.position,
+      DEFAULT_HOME_CAM_POS,
+      DEFAULT_HOME_LOOK_TARGET,
+      _defaultHomeSpherical,
+      crtHomeScreenX,
+      crtHomeScreenY,
+      camera.fov,
+      safeAspect
+    );
+
+    starfieldGroup.position.copy(solarSystemGroup.position);
+
+    // Coloca los 4 modelos flotantes en sus posiciones aleatorias visibles dentro del CRT
+    const propSpanW = Math.max(effUsableHalfW * 0.80, 0.50);
+    const propSpanH = Math.max(effUsableHalfH * 0.76, 0.50);
+    const propScale = isVertical
+      ? THREE.MathUtils.clamp(basePlanetScale * 0.82, 0.18, 0.36)
+      : THREE.MathUtils.clamp(basePlanetScale * 0.72, 0.34, 0.52);
+
+    propItems.forEach((item) => {
+      const { qx, qy, uFactor, vFactor, zOffset } = item.seed;
+      const depthAtZ = Math.max(effectiveDepth - zOffset, 2.2);
+      const depthRatio = depthAtZ / effectiveDepth;
+      const clampedZOffset = effectiveDepth - depthAtZ;
+
+      let px = qx * uFactor * propSpanW * depthRatio;
+      const py = qy * vFactor * propSpanH * depthRatio;
+      // En inferior del CRT, apartamos lateralmente para no quedar detrás del personaje central
+      if (qy < 0 && Math.abs(px) < propSpanW * 0.34 * depthRatio) {
+        px = (px >= 0 ? 1 : -1) * propSpanW * 0.44 * depthRatio;
+      }
+
+      item.basePosition
+        .copy(solarSystemGroup.position)
+        .addScaledVector(_homeRight, px)
+        .addScaledVector(_homeUp, py)
+        .addScaledVector(_homeBack, clampedZOffset);
+      item.group.position.copy(item.basePosition);
+      item.baseScale = propScale;
+      item.group.scale.setScalar(propScale);
+    });
+
     syncPlanetOrbitPositions();
   };
 
   updateStaticPlanetLayout();
+  currentCamPos.copy(DEFAULT_HOME_CAM_POS);
+  currentLookTarget.copy(DEFAULT_HOME_LOOK_TARGET);
+  camera.position.copy(currentCamPos);
+  camera.lookAt(currentLookTarget);
+
+  // Estado interactivo de cámara 360° alrededor de Saturno / planeta minimizado (I.G)
+  const camControl = {
+    mode: 'default', // 'default' | 'home-orbit' | 'planet-orbit'
+    isDragging: false,
+    hasDragged: false,
+    downX: 0,
+    downY: 0,
+    lastX: 0,
+    lastY: 0,
+    pointerId: null,
+    spherical: new THREE.Spherical(),
+    lookOffset: new THREE.Vector3()
+  };
+
+  const DRAG_THRESHOLD_PX = 6;
 
   // Raycasting acotado exclusivamente al cristal transparente del CRT (excluye silueta frontal)
   const raycaster = new THREE.Raycaster();
@@ -2430,32 +3191,116 @@ function initSpaceScene() {
     pointer.y = -(localY / Math.max(rect.height, 1)) * 2 + 1;
   };
 
-  container.addEventListener('pointermove', updatePointer);
+  const getActiveOrbitOrigin = (targetVec) => {
+    if (state.selectedPlanet) {
+      const activeItem = planetById.get(state.selectedPlanet.id);
+      if (activeItem) {
+        activeItem.group.updateMatrixWorld(true);
+        activeItem.rotAxis.getWorldPosition(targetVec);
+        return targetVec;
+      }
+    }
+    return targetVec.copy(solarSystemGroup.position);
+  };
 
   container.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
     updatePointer(event);
 
     if (!pointerInGlass) {
-      clearPlanetSelection(false);
       return;
     }
+
+    const canOrbit =
+      state.selectedProp !== null ||
+      state.selectedPlanet === null ||
+      state.isPanelMinimized;
+
+    camControl.isDragging = canOrbit;
+    camControl.hasDragged = false;
+    camControl.downX = event.clientX;
+    camControl.downY = event.clientY;
+    camControl.lastX = event.clientX;
+    camControl.lastY = event.clientY;
+    camControl.pointerId = event.pointerId;
+  });
+
+  const handleCanvasPointerMove = (event) => {
+    if (event.target === container || container.contains(event.target)) {
+      updatePointer(event);
+    }
+
+    if (camControl.pointerId !== event.pointerId) return;
+
+    const dxTotal = event.clientX - camControl.downX;
+    const dyTotal = event.clientY - camControl.downY;
+
+    if (camControl.isDragging && !camControl.hasDragged && Math.hypot(dxTotal, dyTotal) >= DRAG_THRESHOLD_PX) {
+      camControl.hasDragged = true;
+      container.classList.add('is-dragging');
+      camControl.mode = state.selectedProp
+        ? 'prop-orbit'
+        : state.selectedPlanet
+          ? 'planet-orbit'
+          : 'home-orbit';
+      camControl.lookOffset.set(0, 0, 0);
+      _orbitOffset.copy(currentCamPos).sub(currentLookTarget);
+      camControl.spherical.setFromVector3(_orbitOffset);
+    }
+
+    if (camControl.hasDragged && camControl.isDragging) {
+      const dx = event.clientX - camControl.lastX;
+      const dy = event.clientY - camControl.lastY;
+      camControl.lastX = event.clientX;
+      camControl.lastY = event.clientY;
+
+      const { width: vw, height: vh } = getSafeDimensions();
+      const rotSpeed = (Math.PI * 2.1) / Math.max(Math.min(vw, vh), 320);
+
+      camControl.spherical.theta -= dx * rotSpeed;
+      camControl.spherical.phi = THREE.MathUtils.clamp(
+        camControl.spherical.phi - dy * rotSpeed,
+        0.08,
+        Math.PI - 0.08
+      );
+    }
+  };
+
+  window.addEventListener('pointermove', handleCanvasPointerMove);
+
+  const handleCanvasPointerRelease = (event) => {
+    if (camControl.pointerId !== event.pointerId) return;
+
+    const wasDrag = camControl.hasDragged;
+    camControl.isDragging = false;
+    camControl.hasDragged = false;
+    camControl.pointerId = null;
+    container.classList.remove('is-dragging');
+
+    if (wasDrag) return;
+    if (event.type === 'pointercancel') return;
+
+    updatePointer(event);
+    if (!pointerInGlass) return;
 
     raycaster.setFromCamera(pointer, camera);
     const intersects = raycaster.intersectObjects(hitTargets, false);
 
     if (intersects.length > 0) {
-      const planetData = intersects[0].object.userData.planet;
-      if (planetData) {
-        selectPlanet(planetData);
+      const hitData = intersects[0].object.userData;
+      if (hitData.planet) {
+        selectPlanet(hitData.planet, { minimized: true });
+      } else if (hitData.prop) {
+        selectFloatingProp(hitData.prop);
       }
-    } else {
-      clearPlanetSelection(false);
     }
-  });
+  };
+
+  window.addEventListener('pointerup', handleCanvasPointerRelease);
+  window.addEventListener('pointercancel', handleCanvasPointerRelease);
 
   // Bucle de renderizado a 60 FPS (pausa en pestaña oculta o contexto GPU perdido)
   const clock = new THREE.Clock();
-  const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
   const CAM_ZOOM_LAMBDA = 4.8;
   const SPIN_RAD_PER_SEC = (Math.PI * 2) / 40; // 1 vuelta completa cada 40 segundos
   let rafId = 0;
@@ -2553,7 +3398,8 @@ function initSpaceScene() {
 
   container.addEventListener('pointerleave', () => {
     pointerInGlass = false;
-    state.hoveredPlanetId = null;
+    state.hoveredTargetId = null;
+    state.hoveredTargetType = null;
     container.classList.remove('is-hovering');
     hidePlanetTooltip();
   });
@@ -2567,6 +3413,7 @@ function initSpaceScene() {
 
     const rawDelta = clock.getDelta();
     const delta = Number.isFinite(rawDelta) ? Math.min(Math.max(rawDelta, 0), 0.1) : 0.016;
+    const elapsed = clock.elapsedTime;
 
     // Rotación dextrorsa + traslación orbital continua (ambas se pausan con reduced-motion)
     const reduceMotion = reducedMotionMq.matches;
@@ -2585,7 +3432,7 @@ function initSpaceScene() {
       }
 
       const isSelected = state.selectedPlanet?.id === planet.id;
-      const isHovered = state.hoveredPlanetId === planet.id;
+      const isHovered = state.hoveredTargetType === 'planet' && state.hoveredTargetId === planet.id;
       const safeBase = Number.isFinite(baseScale) && baseScale > 0 ? baseScale : 1.0;
       const targetScale = safeBase * (isSelected ? 1.14 : isHovered ? 1.08 : 1.0);
       const nextScale =
@@ -2605,16 +3452,123 @@ function initSpaceScene() {
       }
     });
 
+    propItems.forEach((item) => {
+      const { group, rotAxis, prop, baseScale, seed, basePosition } = item;
+      if (!reduceMotion) {
+        rotAxis.rotateY(seed.spinSpeed * delta);
+        const bobOffset = Math.sin(elapsed * seed.bobSpeed + seed.bobPhase) * 0.05;
+        group.position.copy(basePosition).addScaledVector(_homeUp, bobOffset);
+      } else {
+        group.position.copy(basePosition);
+      }
+
+      const isSelected = state.selectedProp?.id === prop.id;
+      const isHovered = state.hoveredTargetType === 'prop' && state.hoveredTargetId === prop.id;
+      const safeBase = Number.isFinite(baseScale) && baseScale > 0 ? baseScale : 1.0;
+      const targetScale = safeBase * (isSelected ? 1.18 : isHovered ? 1.10 : 1.0);
+      const nextScale =
+        Number.isFinite(group.scale.x) && group.scale.x > 0
+          ? THREE.MathUtils.damp(group.scale.x, targetScale, 6, delta)
+          : targetScale;
+      group.scale.setScalar(nextScale);
+    });
+
     syncPlanetOrbitPositions();
 
-    // Encuadre cinematográfico hacia el planeta seleccionado
+    // Encuadre cinematográfico hacia planeta, modelo flotante, u órbita manual 360°
     const selectedItem = state.selectedPlanet ? planetById.get(state.selectedPlanet.id) : null;
+    const selectedPropItem = state.selectedProp ? propById.get(state.selectedProp.id) : null;
     let skyTargetPanX = 0;
     let skyTargetPanY = 0;
     let skyOriginTargetX = 50;
     let skyOriginTargetY = 50;
 
-    if (selectedItem) {
+    if (selectedPropItem) {
+      // Modelo flotante en el espacio: mismos controles de encuadre y órbita 360° que los planetas
+      selectedPropItem.group.updateMatrixWorld(true);
+      selectedPropItem.rotAxis.getWorldPosition(_propFocusPos);
+
+      const { width: vw, height: vh } = getSafeDimensions();
+      const aspect = Number.isFinite(camera.aspect) && camera.aspect > 0 ? camera.aspect : vw / vh;
+      const crtBounds = computeCrtGlassBounds(vw, vh, state.viewport);
+      const { isVertical, isMobileOnly } = state.viewport;
+
+      const glassCenterX = (crtBounds.left + crtBounds.right) * 0.5;
+      const usableHeight = Math.max(120, crtBounds.height - (isVertical ? crtBounds.charClearance : 0));
+      const glassCenterY = crtBounds.top + usableHeight * (isVertical ? 0.48 : 0.48);
+      const halfGlassFracX = Math.max((crtBounds.width * 0.5) / vw, 0.14);
+
+      const targetScreenX = THREE.MathUtils.clamp(glassCenterX / vw, 0.25, 0.75);
+      const targetScreenY = THREE.MathUtils.clamp(glassCenterY / vh, 0.34, 0.54);
+
+      const activePropScale =
+        (Number.isFinite(selectedPropItem.baseScale) ? selectedPropItem.baseScale : 1.0) * 1.18;
+      const propWorldRadius = selectedPropItem.visualRadius * activePropScale;
+      const maxVertScreenRadius = isVertical ? (isMobileOnly ? 0.18 : 0.20) : 0.22;
+      const maxHorizScreenRadius = Math.max(0.14, halfGlassFracX * 0.52);
+
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      const minHalfHVert = propWorldRadius / (2 * maxVertScreenRadius);
+      const minHalfHHoriz = propWorldRadius / (2 * maxHorizScreenRadius * aspect);
+      const zoomDist = THREE.MathUtils.clamp(
+        Math.max(minHalfHVert / tanHalfFov, minHalfHHoriz / tanHalfFov),
+        0.85,
+        3.2
+      );
+
+      if (camControl.mode === 'prop-orbit') {
+        camControl.spherical.radius = THREE.MathUtils.damp(
+          camControl.spherical.radius,
+          zoomDist,
+          CAM_ZOOM_LAMBDA,
+          delta
+        );
+        applyScreenCenteredOrbit(
+          _propFocusPos,
+          _desiredCamPos,
+          _desiredLookTarget,
+          camControl.spherical,
+          targetScreenX,
+          targetScreenY,
+          camera.fov,
+          aspect
+        );
+      } else {
+        const halfH = zoomDist * tanHalfFov;
+        const halfW = halfH * aspect;
+        const ndcX = targetScreenX * 2 - 1;
+        const ndcY = 1 - targetScreenY * 2;
+
+        _desiredLookTarget
+          .copy(_propFocusPos)
+          .addScaledVector(_homeRight, -ndcX * halfW)
+          .addScaledVector(_homeUp, -ndcY * halfH);
+        _desiredCamPos.copy(_desiredLookTarget).addScaledVector(_homeBack, zoomDist);
+      }
+    } else if (selectedItem && camControl.mode === 'planet-orbit') {
+      // Órbita libre del planeta con panel minimizado activo (centrada dentro del cuadro CRT)
+      selectedItem.group.updateMatrixWorld(true);
+      selectedItem.rotAxis.getWorldPosition(_axisWorldPos);
+      const { width: vw, height: vh } = getSafeDimensions();
+      const aspect = Number.isFinite(camera.aspect) && camera.aspect > 0 ? camera.aspect : vw / vh;
+      const crtBounds = computeCrtGlassBounds(vw, vh, state.viewport);
+      const { isVertical } = state.viewport;
+      const glassCenterX = (crtBounds.left + crtBounds.right) * 0.5;
+      const usableH = Math.max(120, crtBounds.height - (isVertical ? crtBounds.charClearance : 0));
+      const glassCenterY = crtBounds.top + usableH * (isVertical ? 0.48 : 0.50);
+      const targetScreenX = THREE.MathUtils.clamp(glassCenterX / vw, 0.25, 0.75);
+      const targetScreenY = THREE.MathUtils.clamp(glassCenterY / vh, 0.34, 0.54);
+      applyScreenCenteredOrbit(
+        _axisWorldPos,
+        _desiredCamPos,
+        _desiredLookTarget,
+        camControl.spherical,
+        targetScreenX,
+        targetScreenY,
+        camera.fov,
+        aspect
+      );
+    } else if (selectedItem) {
       selectedItem.group.updateMatrixWorld(true);
       selectedItem.rotAxis.getWorldPosition(_axisWorldPos);
 
@@ -2634,25 +3588,20 @@ function initSpaceScene() {
       let maxHorizScreenRadius;
       let maxZoomDist = 7.0;
 
-      // Lee la posición izquierda real del panel para evitar desfases CSS ↔ cámara
-      const liveDrawerRect =
-        dom.drawer && !dom.drawer.hidden ? dom.drawer.getBoundingClientRect() : null;
-      const hasLiveDrawer = Boolean(liveDrawerRect && liveDrawerRect.width > 0);
-
       const crtBounds = computeCrtGlassBounds(vw, vh, state.viewport);
 
-      if (isVertical) {
-        // En vertical el panel se centra sobre casi todo el cristal CRT: encuadramos
-        // el planeta con suavidad centrado detrás del display sin desplazar el overlay.
+      if (isVertical || state.isPanelMinimized) {
+        // Panel minimizado o vertical: encuadramos centrado en la zona visible del cristal CRT
         const glassCenterX = (crtBounds.left + crtBounds.right) * 0.5;
-        const glassCenterY = crtBounds.top + (crtBounds.height - crtBounds.charClearance) * 0.48;
+        const usableH = Math.max(120, crtBounds.height - (isVertical ? crtBounds.charClearance : 0));
+        const glassCenterY = crtBounds.top + usableH * (isVertical ? 0.48 : 0.50);
         const halfGlassFracX = Math.max((crtBounds.width * 0.5) / vw, 0.14);
 
         targetScreenX = THREE.MathUtils.clamp(glassCenterX / vw, 0.25, 0.75);
-        targetScreenY = THREE.MathUtils.clamp(glassCenterY / vh, 0.34, 0.52);
-        maxVertScreenRadius = isMobileOnly ? 0.19 : 0.21;
-        maxHorizScreenRadius = Math.max(0.14, halfGlassFracX * 0.62);
-        maxZoomDist = isMobileOnly ? 6.2 : 5.6;
+        targetScreenY = THREE.MathUtils.clamp(glassCenterY / vh, 0.34, 0.54);
+        maxVertScreenRadius = isVertical ? (isMobileOnly ? 0.21 : 0.23) : 0.26;
+        maxHorizScreenRadius = Math.max(0.14, halfGlassFracX * 0.58);
+        maxZoomDist = isVertical ? (isMobileOnly ? 5.6 : 5.2) : 6.6;
       } else {
         const m = CRT_METRICS.horizontal;
         const overlayScale = crtBounds.scale;
@@ -2660,35 +3609,10 @@ function initSpaceScene() {
         const crtSafeLeftPx = Math.max(crtBounds.left + 12, m.safeLeft * overlayScale + overlayOffsetX);
         const crtSafeRightPx = Math.min(crtBounds.right - 12, m.safeRight * overlayScale + overlayOffsetX);
 
-        const panelGapPx = Math.max(12, Math.round(24 * Math.min(1, vw / 1280)));
-        const fallbackDrawerWidthPx = Math.min(520, crtBounds.width * 0.44);
-        const leftFreeSpan = hasLiveDrawer
-          ? liveDrawerRect.left - panelGapPx - crtSafeLeftPx
-          : crtSafeRightPx - fallbackDrawerWidthPx - panelGapPx - crtSafeLeftPx;
-        const rightFreeSpan = hasLiveDrawer
-          ? crtSafeRightPx - (liveDrawerRect.right + panelGapPx)
-          : 0;
+        const leftSafe = THREE.MathUtils.clamp(crtSafeLeftPx / vw, 0.04, 0.80);
+        const rightSafe = THREE.MathUtils.clamp(crtSafeRightPx / vw, leftSafe + 0.14, 0.94);
 
-        let regionLeftPx = crtSafeLeftPx;
-        let regionRightPx = Math.min(
-          crtSafeRightPx,
-          hasLiveDrawer ? liveDrawerRect.left - panelGapPx : crtSafeRightPx - fallbackDrawerWidthPx - panelGapPx
-        );
-
-        // Si el usuario alinea un panel a la izquierda vía CSS, encuadra el planeta a la derecha
-        if (hasLiveDrawer && rightFreeSpan > leftFreeSpan && rightFreeSpan >= 140) {
-          regionLeftPx = liveDrawerRect.right + panelGapPx;
-          regionRightPx = crtSafeRightPx;
-        } else if (leftFreeSpan < 140) {
-          // Si el usuario ensancha un panel para cubrir casi todo el cristal, centra detrás
-          regionLeftPx = crtSafeLeftPx;
-          regionRightPx = crtSafeRightPx;
-        }
-
-        const leftSafe = THREE.MathUtils.clamp(regionLeftPx / vw, 0.04, 0.80);
-        const rightSafe = THREE.MathUtils.clamp(regionRightPx / vw, leftSafe + 0.14, 0.94);
-
-        targetScreenX = THREE.MathUtils.lerp(leftSafe, rightSafe, 0.48);
+        targetScreenX = THREE.MathUtils.lerp(leftSafe, rightSafe, 0.5);
         targetScreenY = THREE.MathUtils.clamp(
           (crtBounds.top + crtBounds.height * 0.5) / vh,
           0.42,
@@ -2702,6 +3626,7 @@ function initSpaceScene() {
         maxZoomDist = 7.0;
       }
 
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
       const minHalfHVert = vertWorldRadius / (2 * maxVertScreenRadius);
       const minHalfHHoriz = horizWorldRadius / (2 * maxHorizScreenRadius * aspect);
       const zoomDist = Math.min(
@@ -2742,18 +3667,34 @@ function initSpaceScene() {
       skyOriginTargetY = homePlanetFracY * 100;
       skyTargetPanX = (framedPlanetFracX - homePlanetFracX) * 100 * SKY_PAN_PARALLAX;
       skyTargetPanY = (targetScreenY - homePlanetFracY) * 100 * SKY_PAN_PARALLAX;
+    } else if (camControl.mode === 'home-orbit') {
+      // Órbita manual 360° centrada en el cuadro translucente del overlay con saturn.glb como origen
+      const { width: vw, height: vh } = getSafeDimensions();
+      const aspect = Number.isFinite(camera.aspect) && camera.aspect > 0 ? camera.aspect : vw / vh;
+      camControl.spherical.radius = activeHomeDepth;
+      applyScreenCenteredOrbit(
+        solarSystemGroup.position,
+        _desiredCamPos,
+        _desiredLookTarget,
+        camControl.spherical,
+        crtHomeScreenX,
+        crtHomeScreenY,
+        camera.fov,
+        aspect
+      );
     } else {
-      _desiredCamPos.copy(HOME_CAM_POS);
-      _desiredLookTarget.copy(HOME_LOOK_TARGET);
+      _desiredCamPos.copy(DEFAULT_HOME_CAM_POS);
+      _desiredLookTarget.copy(DEFAULT_HOME_LOOK_TARGET);
     }
 
-    currentCamPos.x = THREE.MathUtils.damp(currentCamPos.x, _desiredCamPos.x, CAM_ZOOM_LAMBDA, delta);
-    currentCamPos.y = THREE.MathUtils.damp(currentCamPos.y, _desiredCamPos.y, CAM_ZOOM_LAMBDA, delta);
-    currentCamPos.z = THREE.MathUtils.damp(currentCamPos.z, _desiredCamPos.z, CAM_ZOOM_LAMBDA, delta);
+    const activeLambda = camControl.hasDragged ? 18.0 : CAM_ZOOM_LAMBDA;
+    currentCamPos.x = THREE.MathUtils.damp(currentCamPos.x, _desiredCamPos.x, activeLambda, delta);
+    currentCamPos.y = THREE.MathUtils.damp(currentCamPos.y, _desiredCamPos.y, activeLambda, delta);
+    currentCamPos.z = THREE.MathUtils.damp(currentCamPos.z, _desiredCamPos.z, activeLambda, delta);
 
-    currentLookTarget.x = THREE.MathUtils.damp(currentLookTarget.x, _desiredLookTarget.x, CAM_ZOOM_LAMBDA, delta);
-    currentLookTarget.y = THREE.MathUtils.damp(currentLookTarget.y, _desiredLookTarget.y, CAM_ZOOM_LAMBDA, delta);
-    currentLookTarget.z = THREE.MathUtils.damp(currentLookTarget.z, _desiredLookTarget.z, CAM_ZOOM_LAMBDA, delta);
+    currentLookTarget.x = THREE.MathUtils.damp(currentLookTarget.x, _desiredLookTarget.x, activeLambda, delta);
+    currentLookTarget.y = THREE.MathUtils.damp(currentLookTarget.y, _desiredLookTarget.y, activeLambda, delta);
+    currentLookTarget.z = THREE.MathUtils.damp(currentLookTarget.z, _desiredLookTarget.z, activeLambda, delta);
 
     camera.position.copy(currentCamPos);
     camera.lookAt(currentLookTarget);
@@ -2831,44 +3772,60 @@ function initSpaceScene() {
       }
     }
 
-    // Detección hover y etiqueta flotante con el nombre del planeta dentro del cristal CRT
-    if (pointerInGlass && pointer.x > -2) {
+    // Detección hover y etiqueta flotante con el nombre del planeta o modelo dentro del CRT
+    if (!camControl.hasDragged && pointerInGlass && pointer.x > -2) {
       raycaster.setFromCamera(pointer, camera);
       const intersects = raycaster.intersectObjects(hitTargets, false);
 
       if (intersects.length > 0) {
-        const hovered = intersects[0].object.userData.planet;
-        if (hovered && hovered.id !== state.hoveredPlanetId) {
-          state.hoveredPlanetId = hovered.id;
+        const hitData = intersects[0].object.userData;
+        const nextType = hitData.planet ? 'planet' : hitData.prop ? 'prop' : null;
+        const nextId = hitData.planet?.id || hitData.prop?.id || null;
+        if (nextId && (nextId !== state.hoveredTargetId || nextType !== state.hoveredTargetType)) {
+          state.hoveredTargetId = nextId;
+          state.hoveredTargetType = nextType;
           container.classList.add('is-hovering');
         }
-      } else if (state.hoveredPlanetId !== null) {
-        state.hoveredPlanetId = null;
+      } else if (state.hoveredTargetId !== null) {
+        state.hoveredTargetId = null;
+        state.hoveredTargetType = null;
         container.classList.remove('is-hovering');
       }
-    } else if (state.hoveredPlanetId !== null) {
-      state.hoveredPlanetId = null;
+    } else if (state.hoveredTargetId !== null) {
+      state.hoveredTargetId = null;
+      state.hoveredTargetType = null;
       container.classList.remove('is-hovering');
     }
 
     if (
       dom.planetTooltip &&
-      state.hoveredPlanetId &&
+      !camControl.hasDragged &&
+      state.hoveredTargetId &&
       state.lastPointerType !== 'touch' &&
       !state.activeArtwork
     ) {
-      const hoveredItem = planetById.get(state.hoveredPlanetId);
+      const hoveredItem =
+        state.hoveredTargetType === 'prop'
+          ? propById.get(state.hoveredTargetId)
+          : planetById.get(state.hoveredTargetId);
       if (hoveredItem) {
         hoveredItem.group.updateMatrixWorld(true);
         hoveredItem.rotAxis.getWorldPosition(_tooltipWorld);
-        const lift = hoveredItem.planet.radius * hoveredItem.group.scale.y * 1.15;
+        const radiusRef =
+          state.hoveredTargetType === 'prop'
+            ? hoveredItem.visualRadius
+            : hoveredItem.planet.radius;
+        const lift = radiusRef * hoveredItem.group.scale.y * 1.15;
         _tooltipWorld.addScaledVector(_homeUp, lift);
         _tooltipProj.copy(_tooltipWorld).project(camera);
 
         const { width: vw, height: vh } = getSafeDimensions();
         const pxX = THREE.MathUtils.clamp(((_tooltipProj.x + 1) * 0.5) * vw, 72, vw - 72);
         const pxY = THREE.MathUtils.clamp(((1 - _tooltipProj.y) * 0.5) * vh - 12, 48, vh - 40);
-        const label = `${hoveredItem.planet.chapterNumber}. ${hoveredItem.planet.name}`;
+        const label =
+          state.hoveredTargetType === 'prop'
+            ? hoveredItem.prop.name
+            : `${hoveredItem.planet.chapterNumber}. ${hoveredItem.planet.name}`;
         if (dom.planetTooltip.textContent !== label) {
           dom.planetTooltip.textContent = label;
         }
@@ -2914,6 +3871,25 @@ function initSpaceScene() {
   const resizeObserver = new ResizeObserver(handleResize);
   resizeObserver.observe(container);
 
+  const resetHomeCameraToDefault = () => {
+    camControl.mode = 'default';
+    camControl.isDragging = false;
+    camControl.hasDragged = false;
+    camControl.lookOffset.set(0, 0, 0);
+    container.classList.remove('is-dragging');
+  };
+
+  const resetPlanetOrbitOverride = () => {
+    if (
+      camControl.mode === 'planet-orbit' ||
+      camControl.mode === 'prop-orbit' ||
+      camControl.mode === 'home-orbit'
+    ) {
+      camControl.mode = 'default';
+    }
+    camControl.lookOffset.set(0, 0, 0);
+  };
+
   const dispose = () => {
     cancelScheduledFrame();
     if (resizeRafId) {
@@ -2921,6 +3897,9 @@ function initSpaceScene() {
       resizeRafId = 0;
     }
     resizeObserver.disconnect();
+    window.removeEventListener('pointermove', handleCanvasPointerMove);
+    window.removeEventListener('pointerup', handleCanvasPointerRelease);
+    window.removeEventListener('pointercancel', handleCanvasPointerRelease);
     starGeo.dispose();
     starMat.dispose();
     orbitCircleGeo.dispose();
@@ -2933,11 +3912,24 @@ function initSpaceScene() {
         item.placeholderMat.dispose();
       }
     });
+    propItems.forEach((item) => {
+      item.hitMesh.geometry.dispose();
+      item.hitMesh.material.dispose();
+      if (!item.modelLoaded) {
+        item.placeholderGeo.dispose();
+        item.placeholderMat.dispose();
+      }
+    });
     scene.environment?.dispose();
     renderer.dispose();
   };
 
-  return { handleResize, dispose };
+  return {
+    handleResize,
+    dispose,
+    resetHomeCameraToDefault,
+    resetPlanetOrbitOverride
+  };
 }
 
 /* ============================================================================
@@ -3116,17 +4108,22 @@ function bootstrap() {
   renderOverlay();
 
   const spaceScene = initSpaceScene();
+  activeSpaceScene = spaceScene;
   const handLController = initHandLPointerTracking();
+
+  scheduleAdaptiveButtonTextures();
+  document.fonts?.ready?.then(scheduleAdaptiveButtonTextures);
 
   // Controles de audio y pista de bienvenida
   dom.audioMuteBtn?.addEventListener('click', handleToggleMute);
   dom.homeHintBtn?.addEventListener('click', () => {
-    selectPlanet(PLANETS[0], { focusDrawer: true });
+    selectPlanet(PLANETS[0], { focusDrawer: true, minimized: true });
   });
 
-  // Cierre del panel y controles del visor Lightbox
+  // Botones de minimizar/expandir panel, cerrar y Lightbox
+  dom.drawerToggleSizeBtn?.addEventListener('click', togglePanelMinimized);
   dom.drawerCloseBtn.addEventListener('click', () =>
-    clearPlanetSelection(true, { restoreFocus: true })
+    clearSelection(true, { restoreFocus: true })
   );
   dom.lightbox.addEventListener('click', closeLightbox);
   dom.lightboxMeta.addEventListener('click', (event) => event.stopPropagation());
@@ -3152,7 +4149,9 @@ function bootstrap() {
     responsiveRaf = 0;
     const prevLandscapeFit = state.viewport.isDesktopOrTabletLandscape;
     const prevIsVertical = state.viewport.isVertical;
-    const prevIsMobileMode = isMobileViewportMode();
+    const prevIsMobilePortrait = isMobilePortraitMode();
+    const prevIsGalleryCarousel = isGalleryCarouselMode();
+    const prevIsDesktopComputer = isDesktopComputerMode();
     state.viewport = getViewportFlags();
 
     if (prevIsVertical !== state.viewport.isVertical) {
@@ -3164,18 +4163,32 @@ function bootstrap() {
     renderOverlay();
     syncDrawerShell();
 
+    const nowMobilePortrait = isMobilePortraitMode();
+    const nowGalleryCarousel = isGalleryCarouselMode();
+    const nowDesktopComputer = isDesktopComputerMode();
     const shouldRerenderIntro =
       state.selectedPlanet?.section === 'Introduccion' &&
-      prevLandscapeFit !== state.viewport.isDesktopOrTabletLandscape;
-    const shouldRerenderBio =
-      state.selectedPlanet?.section === 'Biografia' &&
       (prevLandscapeFit !== state.viewport.isDesktopOrTabletLandscape ||
-        prevIsMobileMode !== isMobileViewportMode());
+        prevIsMobilePortrait !== nowMobilePortrait);
+    const shouldRerenderGalleryCarousel =
+      state.selectedPlanet?.section === 'Galeria' &&
+      prevIsGalleryCarousel !== nowGalleryCarousel;
+    const shouldRerenderContactos =
+      state.selectedPlanet?.section === 'Contactos' &&
+      prevIsDesktopComputer !== nowDesktopComputer;
+    const shouldRerenderMobilePortraitSwitch =
+      state.selectedPlanet !== null && prevIsMobilePortrait !== nowMobilePortrait;
 
-    if (shouldRerenderIntro || shouldRerenderBio) {
+    if (
+      shouldRerenderIntro ||
+      shouldRerenderGalleryCarousel ||
+      shouldRerenderContactos ||
+      shouldRerenderMobilePortraitSwitch
+    ) {
       renderDrawerBody();
     }
 
+    scheduleAdaptiveButtonTextures();
     spaceScene?.handleResize();
   };
 
@@ -3189,7 +4202,8 @@ function bootstrap() {
     mqMobileOnly,
     mqTabletLandscape,
     mqDesktopOrTabletLandscape,
-    mqMobileOrTabletDevice
+    mqMobileOrTabletDevice,
+    mqDesktopComputer
   ].forEach((mq) => mq.addEventListener('change', scheduleResponsiveSync));
 
   window.addEventListener('resize', scheduleResponsiveSync);
@@ -3241,14 +4255,14 @@ function bootstrap() {
       const targetPlanet = PLANETS[idx];
       if (targetPlanet) {
         event.preventDefault();
-        selectPlanet(targetPlanet, { focusDrawer: true });
+        selectPlanet(targetPlanet, { focusDrawer: true, minimized: true });
       }
       return;
     }
 
-    if (event.code === 'Escape' && state.selectedPlanet) {
+    if (event.code === 'Escape' && (state.selectedPlanet || state.selectedProp)) {
       event.preventDefault();
-      clearPlanetSelection(false, { restoreFocus: true });
+      clearSelection(false, { restoreFocus: true });
     }
   });
 

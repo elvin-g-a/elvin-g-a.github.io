@@ -1,0 +1,15 @@
+Esta lista sirve como hotfix a varias cosas que se alteraron sin querer durante el desarollo de hoy. Sigue estas instrucciones y arregla todo lo que necesite arreglo.
+
+I. UNIVERSAL (TODAS LAS VERSIONES)
+
+	A. El tamaño de los paneles minimizados se debe extender hacia arriba para cubrir el espacio vacio. Asegura que el contenido (texto y botones) se queden en sus posiciones actuales.
+
+	B. Aplica los controles de cámara a los modelos flotantes tal como los planetas lo tienen.
+
+	C. Favor de remover el gif presente en el panel de Biografía. Ya no es necesario.
+
+	D. El layout del panel de Galería (tamaño lleno) se rompío en su totalidad. Restuaralo la su layout original establecida ayer, pero el fondo mantiene su tamaño presente para que esa uniforme con los otros paneles. Tambien, en el viewport de arte 2D, el bloque de texto y los botones de "next" y "previous" se deben encojer para hacer mas espacio para el arte como tal.
+
+II. COMPUTADORA
+
+	A. El tamaño de todo texto que usa "SGXBody" debe aumentar a 1.5rem.

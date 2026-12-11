@@ -1,0 +1,25 @@
+Se hizo buen trabajo la última vez, pero todavia falta hacer pulidos necesarios. Entrego un lista de instrucciones para todos los cambios requiridos:
+
+I. TABLETA, ORIENTACIÓN VERTICAL
+
+	A. El sistema planetario debe estar centralizado relativo al cuadro translucente del overlay, especialmente cuando la cámara este rotando. También aumenta el zoom para aprovechar todo el espacio en ese cuadro.
+
+	B. Encoje el tamaño del título en los paneles de Introducción, Biografía y Contactos para que se vea la palabra completa.
+
+II. MOVÍL, ORIENTACIÓN VERTICAL
+
+	A. Encoje el tamaño del título en los paneles de Introducción y Contactos para que se vea la palabra completa.
+
+III: UNIVERSAL (TODAS LAS VERSIONES)
+
+	A. Los paneles (normales y minimizados) se deben ajustar para que no sobresalgan del cuadro translucente del overlay; todo debe caber dentro de ese cuadro.
+
+	B. Cualquier botón que pase de 256px de ancho (con un margen de error de 32px) debe usar las texturas "ui_tablong" donde corresponden. Si el botón pasa de 512px de ancho (con un margen de error de 32px), usará las texturas "ui_tabexlong" donde corresponden.
+
+	C. En un checkpoint anterior, se estableció que la Galería usará un sistema sin-scroll. Reaplica ese sistema y las texturas "ui_gallerynext" y "ui_galleryprev" a los botones que les corresponden, siguiendo las mismas reglas de los otros botones genéricos.
+
+	D. Cualquier botón que use "SGXBody" en su texto debe cambiar su tipografía a "SGXHeading". El tamaño del texto sigue igual.
+
+	E. Aumenta el tamaño de todo texto que use "SGXBody" a un tamaño que se vea mas visible (por lo menos 2.5rem).
+
+	F. Todo texto y botones en los paneles (excepto en el panel de Galería) deben ser alineados al centro.

@@ -1,0 +1,93 @@
+Hay que hacer cambios drásticos al UI para elevar este proyecto a su potencial máximo. Para cumplir esta misión, te entrego esta lista de instrucciones de todos los cambios requiridos, organizados por versión e orientación.
+
+I. UNIVERSAL (TODAS LAS VERSIONES)
+
+	A. Los paneles se deben extender hasta los bordes de la pantalla, con sus contenidos todavia visible dentro del CRT en 	el overlay.
+
+	B. A la izquierda del botón de "back", añade otro botón del mismo tamaño que minimiza el panel (usando las texturas "ui_viewplanet"), solo enseñando el header y el nombre del planeta. Para expandir a su version normal, se hace clic a 	un botón (mismo tamaño de los dos anteriores, usando las texturas "ui_moreinfo") colocado en la misma posición del botón previo.
+
+	C. Cuando se hace clic a un planeta, los paneles aparecen en su forma minimizada por default.
+
+	D. Añade un bloque de texto en la esquina inferior izquierda del CRT que aparece cuando se hace clic a un planeta y el 	panel esta minimizado. El formato y la descripciones de cada planeta son los siguientes:
+
+		1. (Nombre) Planeta Introducción
+		(Descripción) Colocado en el mismo centro, esta planeta sirve como ambassador del Sistema Andradema entero. Visitantes llegan a este planeta primero para conocer de que se trata el sistema.
+
+		2. (Nombre) Planeta Juegos
+		(Descripción) Este planeta es el centro de entretenimiento en todo el Sistema Andradema. Operando 24/7, aquí la diversión nunca se acaba.
+
+		3. (Nombre) Planeta Galería
+		(Descripción) Todo arte en el Sistema Andradema se coloca en exhibición en este planeta. Las mejores obras se transmiten a naves cerca de su órbita para disfrutar desde lejos.
+
+		4. (Nombre) Planeta Biografía
+		(Descripción) Un archivo inmenso de la historia del Sistema Andradema. Para naves cercanas, se transmite una breve descripción de quien hizo todo esto possible.
+
+		5. (Nombre) Planeta Contactos
+		(Descripción) El planeta más congelado es hogar a la base de comunicaciones en el Sistema Andradema. También, aquí se sirven las mejores piraguas del universo.
+
+	Los bloques de texto también deben usar un fondo transparente sin borde visible. Los nombres usan "heading.ttf" y las descripciones usan "body.ttf"; el color de ambos sera la variable "--text-muted" con translucencia.
+
+	E. Cualquier botón que no sea "back", "mute", "unmute", "moreinfo" o "viewplanet" usará esta configuración como base:
+
+	{normal}
+	background: transparent;
+	background-image: url('./assets/UI/ui_tab_buttonhover.png');
+	font-color: var(--text-muted);
+
+	{hover}
+	background: transparent;
+	filter: brightness(1.50);
+
+	{active}
+	background: transparent;
+	background-image: url('./assets/UI/ui_tab_buttondown.png');
+	font-color: var(-bg-deep);
+
+	El background-image se puede estirar o encojer para que puede caber dentro del tamaño de cualquier botón. Para los botónes de "planet-tabs" en particular, usa esta configuración como base:
+
+	{normal}
+	background: transparent;
+	font-color: var(--text-muted);
+
+	{hover}
+	background: transparent;
+	background-image: url('./assets/UI/ui_tab_buttonhover.png');
+	filter: brightness(1.50);
+
+	{active}
+	background: transparent;
+	background-image: url('./assets/UI/ui_tab_buttondown.png');
+	font-color: var(-bg-deep);
+
+	F. Mas modelos fueron añadidos en su carpeta apropiada. Estos modelos apareceran alrededor del sistema planetario flotando en el espacio en posiciones al azar cada vez que se abre la página (x,y,z), pero que sigan visibles dentro del CRT. Se pueden hacer clic a estos modelos y la cámara hace zoom-in como si fuera planeta. No tendrán sus propios paneles, sino tienen bloques de texto como los planetas (en sus paneles minimizados) y el botón de "back" donde usualmente aparece en un panel. El texto sigue el mismo formato y estilo, y es el siguiente:
+
+		1. (Nombre) Mantecado
+		(Descripción) Creado en Atlantic University, PR (2018-2022). Dulce referescante para dias calurosos, o dias frios si eres atrevido.
+
+		2. (Nombre) Hacha
+		(Descripción) Creado en Atlantic University, PR (2018-2022). Esta cubierto en un óxido rojo... ¿Verdad?
+
+		3. (Nombre) Barril
+		(Descripción) Creado en Atlantic University, PR (2018-2022). Un contenedor multi-uso y arma confiable para los gorilas.
+
+		4. (Nombre) Anvil
+		(Descripción) Creado en Atlantic University, PR (2018-2022). Refinador ideal tanto para armas como comedia.
+
+	G. Vamos a añadir mas interacción. Ahora con click-and-drag, puedes rotar la cámara para observar el sistema planetario desde cualquier ángulo deseado ("saturn.glb" es el punto de origen). Cuando un planeta es seleccionado, la cámara se mueve a su posición regular enfocada. La cámara todavia se puede mover con un panel minimizado activo. Haciendo clic al botón de "back" regresa la cámara a su posición estandar. Estas reglas no aplica a los otros modelos flotando en el espacio; la posición de la cámara se mantiene con el zoom-in aplicado, y solo hace zoom-out cuando se hace clic a "back".
+
+
+II. MOVÍL Y TABLETA, ORIENTACIÓN VERTICAL
+
+	A. El zoom estandar será mas cercano hacia el sistema planetario. Asegura a mantener los otros controles que se establecieron en la sección I-G cuando aplicas este cambio.
+
+III. MISCELÁNEO
+
+	A. Añade "concept_art_cyborg_octopus.png" a la Galería bajo la categoría de "Otros Proyectos".
+
+	B. El bloque de texto en la Galería (.gallery-intro-card) debe tener la misma configuración de fondo como los botones de filtro (.gallery-filter-btn).
+
+	C. Texto dentro de los paneles con el color "--text primary" se cambiará a "--accent". Aplica lo mismo a texto con color "--bg-deep" a "--text-muted".
+
+	D. En "fonts", remplaza "heading.ttf" con "ARCADE-N" y "body.ttf" con "Fixedsys Regular".
+
+	E. El texto en el botón colocado arriba en la pantalla debe decir: "¡Bienvenidos! Elige un planeta para comenzar." Cambia el tamaño del boton como necesario para que el texto puedar caber dentro de ella.
