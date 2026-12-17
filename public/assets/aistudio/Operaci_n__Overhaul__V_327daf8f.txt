@@ -1,0 +1,13 @@
+Hay que implentar mas arreglos a este proyecto para finalizarlo para entrega. Tus instrucciones son las siguentes:
+
+I. UNIVERSAL (TODAS LAS VERSIONES)
+
+	A. Para los modelos que flotan en el espacio, vamos a añadir controles de zoom. En computadora, se usa el "mouse wheel" y los teclados de "-" y "+" para el zoom, y en las versiones movíl y tableta, se usa "pinch-to-zoom".
+
+	B. Parece que las animaciones del personaje (*chr_handl y *chr_handr) no funcionan cuando el proyecto abre en un embed. Favor de chequear e implentar cualquier y todo arreglo necesario para que la aplicación completa pueda funcionar dentro de un embed.
+
+	C. La aplicación debe estar centralizado, osea que los overlays, el sistema solar, los modelos flotantes, y los paneles deben estar alienados al centro de la pantalla, manteniendo sus posiciones relativos. Los overlays y las animaciones recibieron cambios a sus tamaños para acomodar este cambio. Tambien, se nota que hay espacios vacios saliendo fuera de los límites del los overlays. El archivo "tiling-horizontal.webp" fue añadido para implentar un sistema de tiling en el eje horizontal "viewport-horizontal", con sus espacios vacios por arriba y abajo rellenados con el color de "--bg-deep". En "viewport-vertical", solo rellena el espacio vacio con "--bg-deep".
+
+II. COMPUTADORA, MOVÍL HORIZONTAL, Y TABLETA HORIZONTAL
+
+	A. Los paneles maximizados de Introducción y Galeriá necesitan cambios de layout; los assets tienen que acomodarse entre dos columnas, para decir. Usa los archivos de "Referencia Layout Introducción.png" y "Referencia Layout Galería.png" como referencia de las formas y posiciones de los assets en cada panel respectivo.

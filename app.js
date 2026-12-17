@@ -16,6 +16,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const ASSETS = {
   overlayHorizontal: './assets/overlays/viewport-horizontal.webp',
+  overlayTilingHorizontal: './assets/overlays/tiling-horizontal.webp',
   overlayVertical: './assets/overlays/viewport-vertical.webp',
   starryskyHorizontal: './assets/overlays/starrysky_horizontal.webp',
   starryskyVertical: './assets/overlays/starrysky_vertical.webp',
@@ -77,7 +78,7 @@ const PLANETS = [
     orbitRadius: 0,
     orbitAngle: 0,
     orbitSpeed: 0,
-    hasRings: true,
+    hasRings: false,
     chapterNumber: 1,
     modelUrl: './assets/models/saturn.glb'
   },
@@ -93,7 +94,7 @@ const PLANETS = [
     orbitRadius: 2.22,
     orbitAngle: -Math.PI * 0.18,
     orbitSpeed: -0.052,
-    hasRings: true,
+    hasRings: false,
     chapterNumber: 2,
     modelUrl: './assets/models/earth.glb'
   },
@@ -321,42 +322,39 @@ const MEDIA_QUERIES = {
     '(orientation: portrait), (orientation: landscape) and (max-width: 1368px), (orientation: landscape) and (max-height: 500px), (hover: none) and (pointer: coarse)'
 };
 
-/** Geometría centralizada del arte CRT (horizontal 2880x1080 y vertical 1920x1920) */
+/** Geometría centralizada del arte CRT (horizontal 3840x1080 y vertical 2760x1920) */
 const CRT_METRICS = {
-  mobileSelectedShiftPx: 120,
   horizontal: {
-    width: 2880,
+    width: 3840,
     height: 1080,
     centerFrameWidth: 1920,
-    glassLeft: 165,
-    glassRight: 1754,
+    glassLeft: 1125,
+    glassRight: 2714,
     glassTop: 129,
     glassBottomLayout: 810,
     glassBottomHit: 926,
-    safeLeft: 205,
-    safeRight: 1700,
-    charLeft: 888,
-    charRight: 1031,
+    safeLeft: 1165,
+    safeRight: 2660,
+    charLeft: 1848,
+    charRight: 1991,
     charTop: 816,
-    handRCrop: { x: 880, y: 920, w: 400, h: 160 }
+    handRCrop: { x: 1840, y: 920, w: 400, h: 160 }
   },
   vertical: {
-    width: 1920,
+    width: 2760,
     height: 1920,
     centerFrameWidth: 1080,
-    glassLeft: 141,
-    glassRight: 938,
+    glassLeft: 981,
+    glassRight: 1778,
     glassTop: 165,
     glassBottomLayout: 1620,
     glassBottomHit: 1754,
-    safeLeft: 170,
-    safeRight: 905,
-    offsetX: -60,
-    offsetY: 0,
-    charLeft: 468,
-    charRight: 612,
+    safeLeft: 1010,
+    safeRight: 1745,
+    charLeft: 1308,
+    charRight: 1451,
     charTop: 1656,
-    handRCrop: { x: 460, y: 1760, w: 400, h: 160 }
+    handRCrop: { x: 1300, y: 1760, w: 400, h: 160 }
   }
 };
 
@@ -410,16 +408,18 @@ function computeCrtGlassBounds(vw, vh, viewport = state.viewport) {
   const safeVh = Math.max(vh || window.innerHeight || 1, 1);
   const isVertical = viewport.isVertical;
   const m = isVertical ? CRT_METRICS.vertical : CRT_METRICS.horizontal;
-  const scale = safeVh / m.height;
-  const overlayOffsetX =
-    !isVertical && viewport.isTabletLandscape
-      ? safeVw * 0.5 - m.centerFrameWidth * 0.5 * scale
-      : 0;
+  const scale = Math.min(safeVw / m.centerFrameWidth, safeVh / m.height);
 
-  const rawLeft = m.glassLeft * scale + overlayOffsetX;
-  const rawRight = m.glassRight * scale + overlayOffsetX;
-  const rawTop = m.glassTop * scale;
-  const rawBottom = m.glassBottomHit * scale;
+  const overlayWidth = m.width * scale;
+  const overlayHeight = m.height * scale;
+  const frameWidth = m.centerFrameWidth * scale;
+  const overlayLeft = (safeVw - overlayWidth) * 0.5;
+  const overlayTop = (safeVh - overlayHeight) * 0.5;
+
+  const rawLeft = overlayLeft + m.glassLeft * scale;
+  const rawRight = overlayLeft + m.glassRight * scale;
+  const rawTop = overlayTop + m.glassTop * scale;
+  const rawBottom = overlayTop + m.glassBottomHit * scale;
 
   const left = Math.max(0, rawLeft);
   const right = Math.min(safeVw, rawRight);
@@ -428,8 +428,13 @@ function computeCrtGlassBounds(vw, vh, viewport = state.viewport) {
 
   const width = Math.max(160, right - left);
   const height = Math.max(140, bottom - top);
-  const charTopPx = m.charTop * scale;
+  const charTopPx = overlayTop + m.charTop * scale;
   const charClearance = Math.max(0, Math.round(bottom - charTopPx));
+
+  const clipTop = Math.max(0, overlayTop);
+  const clipBottom = Math.max(0, safeVh - (overlayTop + overlayHeight));
+  const clipLeft = isVertical ? Math.max(0, overlayLeft) : 0;
+  const clipRight = isVertical ? Math.max(0, safeVw - (overlayLeft + overlayWidth)) : 0;
 
   return {
     left,
@@ -439,10 +444,19 @@ function computeCrtGlassBounds(vw, vh, viewport = state.viewport) {
     width,
     height,
     scale,
-    overlayOffsetX,
+    overlayLeft,
+    overlayTop,
+    overlayWidth,
+    overlayHeight,
+    frameWidth,
+    overlayOffsetX: overlayLeft,
+    clipTop,
+    clipRight,
+    clipBottom,
+    clipLeft,
     charClearance,
-    charLeftPx: m.charLeft * scale + overlayOffsetX,
-    charRightPx: m.charRight * scale + overlayOffsetX,
+    charLeftPx: overlayLeft + m.charLeft * scale,
+    charRightPx: overlayLeft + m.charRight * scale,
     clippedLeft: rawLeft < 0,
     clippedRight: rawRight > safeVw
   };
@@ -558,6 +572,8 @@ class BackgroundMusic {
     if (this.unlockBound) return;
     this.unlockBound = true;
     window.addEventListener('pointerdown', this.handleUnlock, { passive: true });
+    window.addEventListener('touchend', this.handleUnlock, { passive: true });
+    window.addEventListener('click', this.handleUnlock, { passive: true });
     window.addEventListener('keydown', this.handleUnlock);
   }
 
@@ -565,6 +581,8 @@ class BackgroundMusic {
     if (!this.unlockBound) return;
     this.unlockBound = false;
     window.removeEventListener('pointerdown', this.handleUnlock);
+    window.removeEventListener('touchend', this.handleUnlock);
+    window.removeEventListener('click', this.handleUnlock);
     window.removeEventListener('keydown', this.handleUnlock);
   }
 
@@ -702,38 +720,32 @@ function createHandRController() {
 
   const cache = {
     horizontal: {
-      a: { blob: null, frames: null },
-      b: { blob: null, frames: null }
+      a: { frames: null },
+      b: { frames: null }
     },
     vertical: {
-      a: { blob: null, frames: null },
-      b: { blob: null, frames: null }
+      a: { frames: null },
+      b: { frames: null }
     }
   };
 
   const preloadedVariants = new Set();
   let activeVariant = 'horizontal';
   let idleImg = null;
-  let actionEl = null;
+  let actionCanvas = null;
   let actionCtx = null;
+  let actionFallbackImg = null;
   let isPlaying = false;
   let playToken = 0;
   let frameTimer = 0;
-  let activeFallbackBlobUrl = '';
 
   const showIdle = () => {
     isPlaying = false;
     if (idleImg) idleImg.classList.add('is-active');
-    if (actionEl) actionEl.classList.remove('is-active');
-    if (actionCtx && actionEl) {
-      actionCtx.clearRect(0, 0, actionEl.width, actionEl.height);
-    }
-  };
-
-  const revokeFallbackUrl = () => {
-    if (activeFallbackBlobUrl) {
-      URL.revokeObjectURL(activeFallbackBlobUrl);
-      activeFallbackBlobUrl = '';
+    if (actionCanvas) actionCanvas.classList.remove('is-active');
+    if (actionFallbackImg) actionFallbackImg.classList.remove('is-active');
+    if (actionCtx && actionCanvas) {
+      actionCtx.clearRect(0, 0, actionCanvas.width, actionCanvas.height);
     }
   };
 
@@ -747,17 +759,12 @@ function createHandRController() {
   const preloadAction = async (variant, key) => {
     const cfg = CONFIGS[variant];
     const url = cfg?.assets?.[key];
-    if (!url) return;
+    if (!url || !('ImageDecoder' in window)) return;
 
     try {
       const response = await fetch(url);
       if (!response.ok) return;
-      const blob = await response.blob();
-      cache[variant][key].blob = blob;
-
-      if (!('ImageDecoder' in window)) return;
-
-      const data = await blob.arrayBuffer();
+      const data = await response.arrayBuffer();
       const decoder = new window.ImageDecoder({
         data,
         type: 'image/webp',
@@ -813,15 +820,13 @@ function createHandRController() {
     return { width: cfg.crop.w, height: cfg.crop.h };
   };
 
-  const bindElements = (variant, nextIdleImg, nextActionEl) => {
+  const bindElements = (variant, nextIdleImg, nextActionCanvas, nextActionFallbackImg) => {
     activeVariant = variant === 'vertical' ? 'vertical' : 'horizontal';
     ensurePreloaded(activeVariant);
     idleImg = nextIdleImg;
-    actionEl = nextActionEl;
-    actionCtx =
-      nextActionEl instanceof HTMLCanvasElement
-        ? nextActionEl.getContext('2d')
-        : null;
+    actionCanvas = nextActionCanvas instanceof HTMLCanvasElement ? nextActionCanvas : null;
+    actionCtx = actionCanvas ? actionCanvas.getContext('2d') : null;
+    actionFallbackImg = nextActionFallbackImg instanceof HTMLImageElement ? nextActionFallbackImg : null;
     if (actionCtx) {
       actionCtx.imageSmoothingEnabled = false;
     }
@@ -832,8 +837,9 @@ function createHandRController() {
 
   const clearBindings = () => {
     idleImg = null;
-    actionEl = null;
+    actionCanvas = null;
     actionCtx = null;
+    actionFallbackImg = null;
   };
 
   const play = (key) => {
@@ -843,8 +849,8 @@ function createHandRController() {
       (key !== 'a' && key !== 'b') ||
       activeVariant !== variant ||
       reducedMotionMq.matches ||
-      !actionEl ||
-      !idleImg
+      !idleImg ||
+      (!actionCanvas && !actionFallbackImg)
     ) {
       return;
     }
@@ -857,9 +863,10 @@ function createHandRController() {
     isPlaying = true;
 
     const entry = cache[variant][key];
-    if (actionCtx && entry.frames && entry.frames.length > 0) {
+    if (actionCanvas && actionCtx && entry.frames && entry.frames.length > 0) {
+      if (actionFallbackImg) actionFallbackImg.classList.remove('is-active');
       idleImg.classList.remove('is-active');
-      actionEl.classList.add('is-active');
+      actionCanvas.classList.add('is-active');
 
       const renderStep = (index) => {
         if (token !== playToken || !actionCtx || activeVariant !== variant) return;
@@ -881,33 +888,33 @@ function createHandRController() {
       return;
     }
 
-    if (actionEl instanceof HTMLImageElement) {
-      revokeFallbackUrl();
-      if (entry.blob) {
-        activeFallbackBlobUrl = URL.createObjectURL(entry.blob);
-        actionEl.src = activeFallbackBlobUrl;
-      } else {
-        actionEl.src = cfg.assets[key];
-      }
+    if (actionFallbackImg) {
+      if (actionCanvas) actionCanvas.classList.remove('is-active');
+      const nextSrc = cfg.assets[key];
+      const baseAbs = new URL(nextSrc, window.location.href).href;
+      // Fuerza reinicio de ciclo WebP animado sin usar blob: (compatible con CSP estricta de embeds)
+      actionFallbackImg.src = '';
+      actionFallbackImg.src = `${baseAbs}?play=${token}`;
       idleImg.classList.remove('is-active');
-      actionEl.classList.add('is-active');
+      actionFallbackImg.classList.add('is-active');
       frameTimer = window.setTimeout(() => {
         if (token !== playToken) return;
         showIdle();
       }, FALLBACK_CYCLE_MS);
+      return;
     }
+
+    showIdle();
   };
 
   const dispose = () => {
     reset();
-    revokeFallbackUrl();
     Object.values(cache).forEach((variantEntry) => {
       Object.values(variantEntry).forEach((actionEntry) => {
         if (Array.isArray(actionEntry.frames)) {
           actionEntry.frames.forEach((f) => f.bitmap?.close());
           actionEntry.frames = null;
         }
-        actionEntry.blob = null;
       });
     });
     preloadedVariants.clear();
@@ -925,13 +932,16 @@ function createHandRController() {
 
 const handRController = createHandRController();
 
-function createOverlayImg(src, className, decoding = 'async') {
+function createOverlayImg(src, className, decoding = 'async', eagerDecode = false) {
   const img = document.createElement('img');
-  img.src = src;
   img.alt = '';
   img.draggable = false;
   img.decoding = decoding;
   img.className = className;
+  img.src = src;
+  if (eagerDecode && typeof img.decode === 'function') {
+    img.decode().catch(() => {});
+  }
   return img;
 }
 
@@ -946,14 +956,15 @@ function buildOverlayFrame(variant) {
   const frame = document.createElement('div');
   frame.className = 'crt-frame';
 
-  const baseImg = createOverlayImg(baseSrc, 'crt-overlay-img', 'async');
+  const baseImg = createOverlayImg(baseSrc, 'crt-overlay-img', 'sync', true);
   frame.appendChild(baseImg);
 
   Object.entries(handLAssets).forEach(([dir, src]) => {
     const handLImg = createOverlayImg(
       src,
       `crt-overlay-layer crt-handl-layer${dir === state.handLDir ? ' is-active' : ''}`,
-      'sync'
+      'sync',
+      true
     );
     handLLayers.set(dir, handLImg);
     frame.appendChild(handLImg);
@@ -962,70 +973,65 @@ function buildOverlayFrame(variant) {
   const handRIdleImg = createOverlayImg(
     handRAssets.idle,
     'crt-overlay-layer crt-handr-idle is-active',
-    'sync'
+    'sync',
+    true
   );
 
-  let handRActionEl;
+  let handRCanvasEl = null;
   if ('ImageDecoder' in window) {
-    handRActionEl = document.createElement('canvas');
-    handRActionEl.width = cropSize.width;
-    handRActionEl.height = cropSize.height;
-    handRActionEl.className = `crt-overlay-layer crt-handr-action crt-handr-crop--${variant}`;
-  } else {
-    handRActionEl = createOverlayImg(
-      handRAssets.a,
-      'crt-overlay-layer crt-handr-action',
-      'sync'
-    );
+    handRCanvasEl = document.createElement('canvas');
+    handRCanvasEl.width = cropSize.width;
+    handRCanvasEl.height = cropSize.height;
+    handRCanvasEl.className = `crt-overlay-layer crt-handr-action crt-handr-crop--${variant}`;
   }
 
-  handRController.bindElements(variant, handRIdleImg, handRActionEl);
+  const handRFallbackImg = createOverlayImg(
+    handRAssets.idle,
+    'crt-overlay-layer crt-handr-action crt-handr-action--fallback',
+    'sync',
+    true
+  );
 
-  const bodyImg = createOverlayImg(bodySrc, 'crt-overlay-layer', 'async');
-  frame.append(handRIdleImg, handRActionEl, bodyImg);
+  handRController.bindElements(variant, handRIdleImg, handRCanvasEl, handRFallbackImg);
+
+  const bodyImg = createOverlayImg(bodySrc, 'crt-overlay-layer', 'sync', true);
+  if (handRCanvasEl) {
+    frame.append(handRIdleImg, handRFallbackImg, handRCanvasEl, bodyImg);
+  } else {
+    frame.append(handRIdleImg, handRFallbackImg, bodyImg);
+  }
 
   return frame;
 }
 
-function mountOverlayTracks({ variant, centered }) {
+function mountOverlayTracks(variant) {
   const skySrc = variant === 'vertical' ? ASSETS.starryskyVertical : ASSETS.starryskyHorizontal;
-  const trackClass = centered ? 'crt-track-centered' : 'crt-track';
 
   if (dom.starryskyOverlay) {
-    const skyTrack = document.createElement('div');
-    skyTrack.className = trackClass;
-    if (!centered) skyTrack.id = 'sky-track-active';
-
-    if (centered) {
-      const leftSpacer = document.createElement('div');
-      leftSpacer.className = 'sky-spacer-left-tablet';
-      skyTrack.appendChild(leftSpacer);
-    }
-
-    const skyImg = createOverlayImg(skySrc, 'crt-overlay-img sky-overlay-img', 'async');
+    const skyBand = document.createElement('div');
+    skyBand.className = 'sky-band';
+    const skyImg = createOverlayImg(skySrc, 'sky-overlay-img', 'async', false);
     dom.activeSkyImg = skyImg;
-    skyTrack.appendChild(skyImg);
-    dom.starryskyOverlay.appendChild(skyTrack);
+    skyBand.appendChild(skyImg);
+    dom.starryskyOverlay.appendChild(skyBand);
   }
 
-  const track = document.createElement('div');
-  track.className = trackClass;
-  if (!centered) track.id = 'crt-track-active';
+  const band = document.createElement('div');
+  band.className = `crt-band crt-band--${variant}`;
 
-  if (centered) {
-    const leftWall = document.createElement('div');
-    leftWall.className = 'crt-wall-left-tablet';
-    track.appendChild(leftWall);
+  if (variant === 'horizontal') {
+    const leftTiling = document.createElement('div');
+    leftTiling.className = 'crt-tiling-side crt-tiling-side--left';
+    const frame = buildOverlayFrame(variant);
+    const rightTiling = document.createElement('div');
+    rightTiling.className = 'crt-tiling-side crt-tiling-side--right';
+    band.append(leftTiling, frame, rightTiling);
+  } else {
+    const frame = buildOverlayFrame(variant);
+    band.appendChild(frame);
   }
 
-  const frame = buildOverlayFrame(variant);
-  const rightWall = document.createElement('div');
-  rightWall.className = centered
-    ? 'crt-wall-right-tablet crt-wall-right--horizontal'
-    : `crt-wall-right crt-wall-right--${variant}`;
-
-  track.append(frame, rightWall);
-  dom.crtOverlay.appendChild(track);
+  dom.crtOverlay.appendChild(band);
 }
 
 function syncCrtGlassBounds() {
@@ -1047,6 +1053,15 @@ function syncCrtGlassBounds() {
   rootStyle.setProperty('--crt-inset-right', `${Math.max(0, vw - bounds.right).toFixed(2)}px`);
   rootStyle.setProperty('--crt-inset-bottom', `${Math.max(0, vh - bounds.bottom).toFixed(2)}px`);
   rootStyle.setProperty('--crt-char-clearance', `${bounds.charClearance}px`);
+  rootStyle.setProperty('--crt-overlay-w', `${bounds.overlayWidth.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-overlay-h', `${bounds.overlayHeight.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-overlay-left', `${bounds.overlayLeft.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-overlay-top', `${bounds.overlayTop.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-frame-w', `${bounds.frameWidth.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-band-clip-top', `${bounds.clipTop.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-band-clip-right', `${bounds.clipRight.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-band-clip-bottom', `${bounds.clipBottom.toFixed(2)}px`);
+  rootStyle.setProperty('--crt-band-clip-left', `${bounds.clipLeft.toFixed(2)}px`);
 
   document.documentElement.dataset.viewportMode = mode;
   if (dom.panelStage) {
@@ -1057,19 +1072,11 @@ function syncCrtGlassBounds() {
 }
 
 function renderOverlay() {
-  const { isVertical, isTabletLandscape } = state.viewport;
-  const shouldCenterTabletLandscape = !isVertical && isTabletLandscape;
-  // En vertical los paneles van centrados dentro del cristal CRT: mantenemos el marco estable
-  const shouldShiftMobile = false;
+  const { isVertical } = state.viewport;
+  const variant = isVertical ? 'vertical' : 'horizontal';
 
-  const modeKey = shouldCenterTabletLandscape
-    ? 'tablet-centered'
-    : isVertical
-      ? 'vertical'
-      : 'horizontal';
-
-  if (state.overlayModeKey !== modeKey) {
-    state.overlayModeKey = modeKey;
+  if (state.overlayModeKey !== variant) {
+    state.overlayModeKey = variant;
     handLLayers.clear();
     handRController.clearBindings();
     dom.crtOverlay.innerHTML = '';
@@ -1078,20 +1085,7 @@ function renderOverlay() {
       dom.activeSkyImg = null;
     }
 
-    mountOverlayTracks({
-      variant: isVertical ? 'vertical' : 'horizontal',
-      centered: shouldCenterTabletLandscape
-    });
-  }
-
-  const activeTrack = document.getElementById('crt-track-active');
-  if (activeTrack) {
-    activeTrack.classList.toggle('is-shifted', shouldShiftMobile);
-  }
-
-  const activeSkyTrack = document.getElementById('sky-track-active');
-  if (activeSkyTrack) {
-    activeSkyTrack.classList.toggle('is-shifted', shouldShiftMobile);
+    mountOverlayTracks(variant);
   }
 }
 
@@ -1287,7 +1281,7 @@ function isMobileViewportMode(mode = state.viewportMode || getViewportMode()) {
 
 function renderIntroduccionContent(container) {
   const copy = PORTFOLIO_CONTENT.Introduccion;
-  const isLandscapeFit = state.viewport.isDesktopOrTabletLandscape;
+  const isLandscapeFit = !state.viewport.isVertical;
 
   if (isLandscapeFit) {
     const wrapper = document.createElement('div');
@@ -1490,6 +1484,10 @@ function renderContactosContent(container) {
         helper.value = copy.email;
         helper.setAttribute('readonly', '');
         helper.style.position = 'fixed';
+        helper.style.top = '0';
+        helper.style.left = '0';
+        helper.style.width = '1px';
+        helper.style.height = '1px';
         helper.style.opacity = '0';
         document.body.appendChild(helper);
         helper.select();
@@ -1770,7 +1768,6 @@ function renderGaleriaContent(container) {
     nextBtn.disabled = !multipleSlides;
 
     controls.append(prevBtn, nextBtn);
-    carousel.append(metaBar, stage, controls);
 
     let activeSlideArtwork = null;
     let suppressNextCardClick = false;
@@ -1855,8 +1852,23 @@ function renderGaleriaContent(container) {
       swipeStart = null;
     });
 
-    renderSlide();
-    wrapper.append(introCard, filterBar, carousel);
+    const isTwoColumn = !state.viewport.isVertical;
+    if (isTwoColumn) {
+      wrapper.classList.add('gallery-wrapper--two-col');
+      const leftCol = document.createElement('div');
+      leftCol.className = 'gallery-two-col-left';
+      leftCol.append(introCard, filterBar, controls);
+      carousel.append(metaBar, stage);
+
+      renderSlide();
+      wrapper.append(leftCol, carousel);
+    } else {
+      carousel.append(metaBar, stage, controls);
+
+      renderSlide();
+      wrapper.append(introCard, filterBar, carousel);
+    }
+
     container.appendChild(wrapper);
     return;
   }
@@ -1990,7 +2002,7 @@ function renderDrawerBody() {
 
   const isContactos = planet.section === 'Contactos';
   const isIntroLandscape =
-    planet.section === 'Introduccion' && state.viewport.isDesktopOrTabletLandscape;
+    planet.section === 'Introduccion' && !state.viewport.isVertical;
   const isNoScrollBody = planet.section === 'Galeria' && isGalleryCarouselMode();
 
   dom.drawerBody.className = 'drawer-body';
@@ -2144,6 +2156,7 @@ function selectPlanet(planet, { focusDrawer = false, minimized = true } = {}) {
   state.selectedProp = null;
   state.selectedPlanet = planet;
   state.isPanelMinimized = minimized;
+  activeSpaceScene?.resetPropZoom();
   activeSpaceScene?.resetPlanetOrbitOverride();
   audioFX.playPlanetResonance(planet.chapterNumber);
   handRController.play('a');
@@ -2187,6 +2200,7 @@ function selectFloatingProp(prop) {
   state.selectedPlanet = null;
   state.selectedProp = prop;
   state.isPanelMinimized = true;
+  activeSpaceScene?.resetPropZoom();
   activeSpaceScene?.resetPlanetOrbitOverride();
   audioFX.playPlanetResonance(prop.soundIndex || 2);
   handRController.play('a');
@@ -2198,6 +2212,7 @@ function clearSelection(playSound = false, { restoreFocus = false } = {}) {
   state.selectedPlanet = null;
   state.selectedProp = null;
   state.isPanelMinimized = true;
+  activeSpaceScene?.resetPropZoom();
   activeSpaceScene?.resetHomeCameraToDefault();
   if (hadSelection) {
     if (playSound) audioFX.playClick();
@@ -2939,7 +2954,7 @@ function initSpaceScene() {
   const updateStaticPlanetLayout = () => {
     const { width: vw, height: vh } = getSafeDimensions();
     const safeAspect = Number.isFinite(camera.aspect) && camera.aspect > 0 ? camera.aspect : vw / vh;
-    const { isVertical, isMobileOnly, isTabletLandscape } = state.viewport;
+    const { isVertical, isMobileOnly } = state.viewport;
     const isTabletPortrait = isVertical && !isMobileOnly;
 
     const targetFov = isVertical ? 52 : 42;
@@ -2957,47 +2972,20 @@ function initSpaceScene() {
     const halfHeight = PLANE_DEPTH * Math.tan(THREE.MathUtils.degToRad(homeCamera.fov * 0.5));
     const halfWidth = halfHeight * safeAspect;
 
-    let glassLeftPx;
-    let glassRightPx;
-    let glassTopPx;
-    let glassBottomPx;
-    let centerPxX;
-    let centerPxY;
-    let tiltRad;
-    let rollRad;
+    const m = isVertical ? CRT_METRICS.vertical : CRT_METRICS.horizontal;
+    const overlayScale = Math.min(vw / m.centerFrameWidth, vh / m.height);
+    const overlayLeft = (vw - m.width * overlayScale) * 0.5;
+    const overlayTop = (vh - m.height * overlayScale) * 0.5;
 
-    if (isVertical) {
-      const m = CRT_METRICS.vertical;
-      const overlayScale = vh / m.height;
-      const rawGlassLeftPx = m.glassLeft * overlayScale;
-      const rawGlassRightPx = m.glassRight * overlayScale;
-      const rawGlassTopPx = m.glassTop * overlayScale;
+    const glassLeftPx = Math.max(isVertical ? 10 : 24, overlayLeft + m.glassLeft * overlayScale);
+    const glassRightPx = Math.min(vw - (isVertical ? 10 : 24), overlayLeft + m.glassRight * overlayScale);
+    const glassTopPx = overlayTop + m.glassTop * overlayScale;
+    const glassBottomPx = overlayTop + m.glassBottomLayout * overlayScale;
 
-      // Límites visibles del cuadro translucente para centrar y escalar órbitas
-      glassLeftPx = Math.max(10, rawGlassLeftPx);
-      glassRightPx = Math.min(vw - 10, rawGlassRightPx);
-      glassTopPx = rawGlassTopPx;
-      glassBottomPx = m.glassBottomLayout * overlayScale;
-
-      centerPxX = (glassLeftPx + glassRightPx) * 0.5;
-      centerPxY = (glassTopPx + glassBottomPx) * 0.5;
-
-      // Mayor inclinación en tableta vertical para aprovechar todo el alto del cuadro CRT
-      tiltRad = isTabletPortrait ? 1.18 : 1.08;
-      rollRad = 0;
-    } else {
-      const m = CRT_METRICS.horizontal;
-      const overlayScale = vh / m.height;
-      const overlayOffsetX = isTabletLandscape ? vw * 0.5 - (m.centerFrameWidth * 0.5) * overlayScale : 0;
-      glassLeftPx = Math.max(24, m.glassLeft * overlayScale + overlayOffsetX);
-      glassRightPx = Math.min(vw - 24, m.glassRight * overlayScale + overlayOffsetX);
-      glassTopPx = m.glassTop * overlayScale;
-      glassBottomPx = m.glassBottomLayout * overlayScale;
-      centerPxX = (glassLeftPx + glassRightPx) * 0.5;
-      centerPxY = (glassTopPx + glassBottomPx) * 0.5;
-      tiltRad = 0.44;
-      rollRad = 0;
-    }
+    const centerPxX = (glassLeftPx + glassRightPx) * 0.5;
+    const centerPxY = (glassTopPx + glassBottomPx) * 0.5;
+    const tiltRad = isVertical ? (isTabletPortrait ? 1.18 : 1.08) : 0.44;
+    const rollRad = 0;
 
     const centerFracX = centerPxX / vw;
     const centerFracY = centerPxY / vh;
@@ -3123,9 +3111,11 @@ function initSpaceScene() {
   camera.position.copy(currentCamPos);
   camera.lookAt(currentLookTarget);
 
-  // Estado interactivo de cámara 360° alrededor de Saturno / planeta minimizado (I.G)
+  // Estado interactivo de cámara 360° y zoom de modelos flotantes (I.A, I.G)
+  const PROP_ZOOM_MIN = 0.40;
+  const PROP_ZOOM_MAX = 2.40;
   const camControl = {
-    mode: 'default', // 'default' | 'home-orbit' | 'planet-orbit'
+    mode: 'default', // 'default' | 'home-orbit' | 'planet-orbit' | 'prop-orbit'
     isDragging: false,
     hasDragged: false,
     downX: 0,
@@ -3133,6 +3123,7 @@ function initSpaceScene() {
     lastX: 0,
     lastY: 0,
     pointerId: null,
+    propZoomFactor: 1.0,
     spherical: new THREE.Spherical(),
     lookOffset: new THREE.Vector3()
   };
@@ -3145,39 +3136,24 @@ function initSpaceScene() {
   let pointerInGlass = false;
 
   const isPointerInsideCrtGlass = (localX, localY, rectWidth, rectHeight) => {
-    const { isVertical, isTabletLandscape } = state.viewport;
+    const safeRectW = Math.max(rectWidth, 1);
+    const safeRectH = Math.max(rectHeight, 1);
+    const m = state.viewport.isVertical ? CRT_METRICS.vertical : CRT_METRICS.horizontal;
+    const scale = Math.min(safeRectW / m.centerFrameWidth, safeRectH / m.height);
+    const overlayOffsetX = (safeRectW - m.width * scale) * 0.5;
+    const overlayOffsetY = (safeRectH - m.height * scale) * 0.5;
 
-    if (isVertical) {
-      const m = CRT_METRICS.vertical;
-      const scale = Math.max(rectHeight, 1) / m.height;
-      const inCharacterSilhouette =
-        localX >= m.charLeft * scale &&
-        localX <= m.charRight * scale &&
-        localY >= m.charTop * scale;
-
-      return (
-        !inCharacterSilhouette &&
-        localX >= Math.max(0, m.glassLeft * scale) &&
-        localX <= Math.min(m.glassRight * scale, rectWidth) &&
-        localY >= m.glassTop * scale &&
-        localY <= m.glassBottomHit * scale
-      );
-    }
-
-    const m = CRT_METRICS.horizontal;
-    const scale = Math.max(rectHeight, 1) / m.height;
-    const overlayOffsetX = isTabletLandscape ? rectWidth * 0.5 - (m.centerFrameWidth * 0.5) * scale : 0;
     const inCharacterSilhouette =
       localX >= m.charLeft * scale + overlayOffsetX &&
       localX <= m.charRight * scale + overlayOffsetX &&
-      localY >= m.charTop * scale;
+      localY >= m.charTop * scale + overlayOffsetY;
 
     return (
       !inCharacterSilhouette &&
       localX >= Math.max(0, m.glassLeft * scale + overlayOffsetX) &&
-      localX <= Math.min(rectWidth, m.glassRight * scale + overlayOffsetX) &&
-      localY >= m.glassTop * scale &&
-      localY <= m.glassBottomHit * scale
+      localX <= Math.min(safeRectW, m.glassRight * scale + overlayOffsetX) &&
+      localY >= Math.max(0, m.glassTop * scale + overlayOffsetY) &&
+      localY <= Math.min(safeRectH, m.glassBottomHit * scale + overlayOffsetY)
     );
   };
 
@@ -3191,19 +3167,52 @@ function initSpaceScene() {
     pointer.y = -(localY / Math.max(rect.height, 1)) * 2 + 1;
   };
 
-  const getActiveOrbitOrigin = (targetVec) => {
-    if (state.selectedPlanet) {
-      const activeItem = planetById.get(state.selectedPlanet.id);
-      if (activeItem) {
-        activeItem.group.updateMatrixWorld(true);
-        activeItem.rotAxis.getWorldPosition(targetVec);
-        return targetVec;
-      }
-    }
-    return targetVec.copy(solarSystemGroup.position);
+  const activeTouchPointers = new Map();
+  let lastPinchDist = 0;
+  let isPinching = false;
+
+  const getPinchDistance = () => {
+    if (activeTouchPointers.size < 2) return 0;
+    const pts = [...activeTouchPointers.values()];
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
   };
 
+  const handleCanvasWheel = (event) => {
+    if (!state.selectedProp || state.activeArtwork) return;
+    event.preventDefault();
+    const unitScale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
+    const delta = event.deltaY * unitScale;
+    if (!delta) return;
+    const zoomFactorStep = Math.exp(
+      Math.sign(delta) * Math.min(Math.abs(delta), 160) * 0.0022
+    );
+    camControl.propZoomFactor = THREE.MathUtils.clamp(
+      camControl.propZoomFactor * zoomFactorStep,
+      PROP_ZOOM_MIN,
+      PROP_ZOOM_MAX
+    );
+  };
+
+  container.addEventListener('wheel', handleCanvasWheel, { passive: false });
+
   container.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') {
+      activeTouchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (activeTouchPointers.size >= 2) {
+        if (state.selectedProp && !state.activeArtwork) {
+          isPinching = true;
+          lastPinchDist = getPinchDistance();
+          camControl.isDragging = false;
+          camControl.hasDragged = false;
+          camControl.pointerId = null;
+          container.classList.remove('is-dragging');
+        }
+        return;
+      }
+      isPinching = false;
+      lastPinchDist = 0;
+    }
+
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     updatePointer(event);
 
@@ -3226,6 +3235,23 @@ function initSpaceScene() {
   });
 
   const handleCanvasPointerMove = (event) => {
+    if (event.pointerType === 'touch' && activeTouchPointers.has(event.pointerId)) {
+      activeTouchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (activeTouchPointers.size === 2 && state.selectedProp && !state.activeArtwork) {
+        const dist = getPinchDistance();
+        if (lastPinchDist > 8 && dist > 8) {
+          camControl.propZoomFactor = THREE.MathUtils.clamp(
+            camControl.propZoomFactor * (lastPinchDist / dist),
+            PROP_ZOOM_MIN,
+            PROP_ZOOM_MAX
+          );
+        }
+        lastPinchDist = dist;
+        isPinching = true;
+        return;
+      }
+    }
+
     if (event.target === container || container.contains(event.target)) {
       updatePointer(event);
     }
@@ -3269,6 +3295,20 @@ function initSpaceScene() {
   window.addEventListener('pointermove', handleCanvasPointerMove);
 
   const handleCanvasPointerRelease = (event) => {
+    let suppressTapFromPinch = false;
+    if (event.pointerType === 'touch') {
+      activeTouchPointers.delete(event.pointerId);
+      if (isPinching) {
+        suppressTapFromPinch = true;
+      }
+      if (activeTouchPointers.size < 2) {
+        lastPinchDist = 0;
+        if (activeTouchPointers.size === 0) {
+          isPinching = false;
+        }
+      }
+    }
+
     if (camControl.pointerId !== event.pointerId) return;
 
     const wasDrag = camControl.hasDragged;
@@ -3277,7 +3317,7 @@ function initSpaceScene() {
     camControl.pointerId = null;
     container.classList.remove('is-dragging');
 
-    if (wasDrag) return;
+    if (wasDrag || suppressTapFromPinch) return;
     if (event.type === 'pointercancel') return;
 
     updatePointer(event);
@@ -3510,10 +3550,15 @@ function initSpaceScene() {
       const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
       const minHalfHVert = propWorldRadius / (2 * maxVertScreenRadius);
       const minHalfHHoriz = propWorldRadius / (2 * maxHorizScreenRadius * aspect);
-      const zoomDist = THREE.MathUtils.clamp(
+      const baseZoomDist = THREE.MathUtils.clamp(
         Math.max(minHalfHVert / tanHalfFov, minHalfHHoriz / tanHalfFov),
         0.85,
         3.2
+      );
+      const zoomDist = THREE.MathUtils.clamp(
+        baseZoomDist * camControl.propZoomFactor,
+        0.38,
+        6.5
       );
 
       if (camControl.mode === 'prop-orbit') {
@@ -3646,11 +3691,10 @@ function initSpaceScene() {
 
       _desiredCamPos.copy(_desiredLookTarget).addScaledVector(_homeBack, zoomDist);
 
-      const frameWidth = isVertical
-        ? vh * (CRT_METRICS.vertical.centerFrameWidth / CRT_METRICS.vertical.height)
-        : vh * (CRT_METRICS.horizontal.centerFrameWidth / CRT_METRICS.horizontal.height);
-      const skyHomeOffsetX = !isVertical && isTabletLandscape ? vw * 0.5 - frameWidth * 0.5 : 0;
-      const skyShiftedOffsetX = isVertical ? 0 : skyHomeOffsetX;
+      const frameWidth = crtBounds.frameWidth;
+      const frameHeight = crtBounds.overlayHeight;
+      const skyHomeOffsetX = vw * 0.5 - frameWidth * 0.5;
+      const skyHomeOffsetY = vh * 0.5 - frameHeight * 0.5;
 
       _projectedPos.copy(_axisWorldPos).project(homeCamera);
       const homeScreenFracX = (_projectedPos.x + 1) * 0.5;
@@ -3660,13 +3704,18 @@ function initSpaceScene() {
         0.05,
         0.95
       );
-      const homePlanetFracY = THREE.MathUtils.clamp(homeScreenFracY, 0.05, 0.95);
-      const framedPlanetFracX = (targetScreenX * vw - skyShiftedOffsetX) / Math.max(frameWidth, 1);
+      const homePlanetFracY = THREE.MathUtils.clamp(
+        (homeScreenFracY * vh - skyHomeOffsetY) / Math.max(frameHeight, 1),
+        0.05,
+        0.95
+      );
+      const framedPlanetFracX = (targetScreenX * vw - skyHomeOffsetX) / Math.max(frameWidth, 1);
+      const framedPlanetFracY = (targetScreenY * vh - skyHomeOffsetY) / Math.max(frameHeight, 1);
 
       skyOriginTargetX = homePlanetFracX * 100;
       skyOriginTargetY = homePlanetFracY * 100;
       skyTargetPanX = (framedPlanetFracX - homePlanetFracX) * 100 * SKY_PAN_PARALLAX;
-      skyTargetPanY = (targetScreenY - homePlanetFracY) * 100 * SKY_PAN_PARALLAX;
+      skyTargetPanY = (framedPlanetFracY - homePlanetFracY) * 100 * SKY_PAN_PARALLAX;
     } else if (camControl.mode === 'home-orbit') {
       // Órbita manual 360° centrada en el cuadro translucente del overlay con saturn.glb como origen
       const { width: vw, height: vh } = getSafeDimensions();
@@ -3871,10 +3920,25 @@ function initSpaceScene() {
   const resizeObserver = new ResizeObserver(handleResize);
   resizeObserver.observe(container);
 
+  const resetPropZoom = () => {
+    camControl.propZoomFactor = 1.0;
+  };
+
+  const stepPropZoom = (direction) => {
+    if (!state.selectedProp) return;
+    const step = direction > 0 ? 0.85 : 1 / 0.85;
+    camControl.propZoomFactor = THREE.MathUtils.clamp(
+      camControl.propZoomFactor * step,
+      PROP_ZOOM_MIN,
+      PROP_ZOOM_MAX
+    );
+  };
+
   const resetHomeCameraToDefault = () => {
     camControl.mode = 'default';
     camControl.isDragging = false;
     camControl.hasDragged = false;
+    camControl.propZoomFactor = 1.0;
     camControl.lookOffset.set(0, 0, 0);
     container.classList.remove('is-dragging');
   };
@@ -3897,6 +3961,7 @@ function initSpaceScene() {
       resizeRafId = 0;
     }
     resizeObserver.disconnect();
+    container.removeEventListener('wheel', handleCanvasWheel);
     window.removeEventListener('pointermove', handleCanvasPointerMove);
     window.removeEventListener('pointerup', handleCanvasPointerRelease);
     window.removeEventListener('pointercancel', handleCanvasPointerRelease);
@@ -3928,7 +3993,9 @@ function initSpaceScene() {
     handleResize,
     dispose,
     resetHomeCameraToDefault,
-    resetPlanetOrbitOverride
+    resetPlanetOrbitOverride,
+    resetPropZoom,
+    stepPropZoom
   };
 }
 
@@ -3956,6 +4023,7 @@ function initHandLPointerTracking() {
   let vy = 0;
   let activePointerId = null;
   let idleTimer = 0;
+  let lastPointerEventMs = 0;
 
   const resetHandL = () => {
     clearTimeout(idleTimer);
@@ -3973,7 +4041,44 @@ function initHandLPointerTracking() {
       vx = 0;
       vy = 0;
       setHandLDirection('center');
-    }, 50);
+    }, 115);
+  };
+
+  const processDelta = (clientX, clientY, pointerType) => {
+    if (!hasLast) {
+      lastX = clientX;
+      lastY = clientY;
+      hasLast = true;
+      return;
+    }
+
+    const dx = clientX - lastX;
+    const dy = clientY - lastY;
+    lastX = clientX;
+    lastY = clientY;
+
+    if (Math.hypot(dx, dy) > 400) {
+      vx = 0;
+      vy = 0;
+      return;
+    }
+
+    if (dx === 0 && dy === 0) return;
+
+    vx = vx * 0.50 + dx * 0.50;
+    vy = vy * 0.50 + dy * 0.50;
+
+    const speed = Math.hypot(vx, vy);
+    const deadzone = pointerType === 'touch' ? 0.70 : 0.45;
+
+    if (speed >= deadzone) {
+      const deg = Math.atan2(vy, vx) * (180 / Math.PI);
+      const octant = String(Math.round(deg / 45));
+      const nextDir = OCTANT_DIRECTIONS[octant] || 'center';
+      setHandLDirection(nextDir);
+    }
+
+    scheduleCenterReturn();
   };
 
   window.addEventListener(
@@ -3994,6 +4099,7 @@ function initHandLPointerTracking() {
       hasLast = true;
       vx = 0;
       vy = 0;
+      lastPointerEventMs = performance.now();
     },
     { passive: true }
   );
@@ -4021,38 +4127,26 @@ function initHandLPointerTracking() {
         }
       }
 
-      if (!hasLast) {
-        lastX = event.clientX;
-        lastY = event.clientY;
-        hasLast = true;
-        return;
+      lastPointerEventMs = performance.now();
+      const samples =
+        typeof event.getCoalescedEvents === 'function' ? event.getCoalescedEvents() : null;
+      if (samples && samples.length > 0) {
+        const lastSample = samples[samples.length - 1];
+        processDelta(lastSample.clientX, lastSample.clientY, event.pointerType || 'mouse');
+      } else {
+        processDelta(event.clientX, event.clientY, event.pointerType || 'mouse');
       }
+    },
+    { passive: true }
+  );
 
-      const dx = event.clientX - lastX;
-      const dy = event.clientY - lastY;
-      lastX = event.clientX;
-      lastY = event.clientY;
-
-      if (Math.hypot(dx, dy) > 400) {
-        vx = 0;
-        vy = 0;
-        return;
-      }
-
-      vx = vx * 0.55 + dx * 0.45;
-      vy = vy * 0.55 + dy * 0.45;
-
-      const speed = Math.hypot(vx, vy);
-      const deadzone = event.pointerType === 'touch' ? 1.8 : 1.5;
-
-      if (speed >= deadzone) {
-        const deg = Math.atan2(vy, vx) * (180 / Math.PI);
-        const octant = String(Math.round(deg / 45));
-        const nextDir = OCTANT_DIRECTIONS[octant] || 'center';
-        setHandLDirection(nextDir);
-      }
-
-      scheduleCenterReturn();
+  // Respaldo mousemove para embeds / WebViews donde pointermove puede filtrarse
+  window.addEventListener(
+    'mousemove',
+    (event) => {
+      if (reducedMotionMq.matches) return;
+      if (performance.now() - lastPointerEventMs < 24) return;
+      processDelta(event.clientX, event.clientY, 'mouse');
     },
     { passive: true }
   );
@@ -4068,6 +4162,11 @@ function initHandLPointerTracking() {
   window.addEventListener('pointercancel', handlePointerRelease, { passive: true });
   window.addEventListener('blur', resetHandL);
   document.addEventListener('mouseleave', resetHandL);
+  document.documentElement.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'touch') {
+      resetHandL();
+    }
+  });
   reducedMotionMq.addEventListener('change', () => {
     if (reducedMotionMq.matches) {
       resetHandL();
@@ -4147,7 +4246,6 @@ function bootstrap() {
 
   const performResponsiveSync = () => {
     responsiveRaf = 0;
-    const prevLandscapeFit = state.viewport.isDesktopOrTabletLandscape;
     const prevIsVertical = state.viewport.isVertical;
     const prevIsMobilePortrait = isMobilePortraitMode();
     const prevIsGalleryCarousel = isGalleryCarouselMode();
@@ -4168,11 +4266,12 @@ function bootstrap() {
     const nowDesktopComputer = isDesktopComputerMode();
     const shouldRerenderIntro =
       state.selectedPlanet?.section === 'Introduccion' &&
-      (prevLandscapeFit !== state.viewport.isDesktopOrTabletLandscape ||
+      (prevIsVertical !== state.viewport.isVertical ||
         prevIsMobilePortrait !== nowMobilePortrait);
-    const shouldRerenderGalleryCarousel =
+    const shouldRerenderGaleria =
       state.selectedPlanet?.section === 'Galeria' &&
-      prevIsGalleryCarousel !== nowGalleryCarousel;
+      (prevIsGalleryCarousel !== nowGalleryCarousel ||
+        prevIsVertical !== state.viewport.isVertical);
     const shouldRerenderContactos =
       state.selectedPlanet?.section === 'Contactos' &&
       prevIsDesktopComputer !== nowDesktopComputer;
@@ -4181,7 +4280,7 @@ function bootstrap() {
 
     if (
       shouldRerenderIntro ||
-      shouldRerenderGalleryCarousel ||
+      shouldRerenderGaleria ||
       shouldRerenderContactos ||
       shouldRerenderMobilePortraitSwitch
     ) {
@@ -4208,8 +4307,11 @@ function bootstrap() {
 
   window.addEventListener('resize', scheduleResponsiveSync);
   window.addEventListener('orientationchange', scheduleResponsiveSync);
+  window.visualViewport?.addEventListener('resize', scheduleResponsiveSync);
+  const rootResizeObserver = new ResizeObserver(scheduleResponsiveSync);
+  rootResizeObserver.observe(document.documentElement);
 
-  // Atajos de teclado globales: 1–5 (capítulos), M (silenciar), flechas en Lightbox, Escape
+  // Atajos de teclado globales: 1–5 (capítulos), +/- (zoom en modelos), M (silenciar), flechas en Lightbox, Escape
   window.addEventListener('keydown', (event) => {
     const target = event.target;
     const tagName = target?.tagName;
@@ -4243,6 +4345,29 @@ function bootstrap() {
     }
 
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+    if (state.selectedProp && !state.activeArtwork) {
+      if (
+        event.key === '+' ||
+        event.key === '=' ||
+        event.code === 'Equal' ||
+        event.code === 'NumpadAdd'
+      ) {
+        event.preventDefault();
+        spaceScene?.stepPropZoom(1);
+        return;
+      }
+      if (
+        event.key === '-' ||
+        event.key === '_' ||
+        event.code === 'Minus' ||
+        event.code === 'NumpadSubtract'
+      ) {
+        event.preventDefault();
+        spaceScene?.stepPropZoom(-1);
+        return;
+      }
+    }
 
     if (event.code === 'KeyM') {
       event.preventDefault();
